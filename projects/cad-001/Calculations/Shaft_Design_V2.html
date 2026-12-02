@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CAD-001 | Shaft design</title><style>
+:root{color-scheme:light;--ink:#172b40;--muted:#536477;--line:#d8e1e8;--accent:#116b68}*{box-sizing:border-box}body{margin:0;background:#edf2f5;color:var(--ink);font:16px/1.6 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:32px 22px 60px}header,section{background:white;border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:18px}h1,h2,h3{line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem}.tag{font-weight:700;color:var(--accent);letter-spacing:.08em;font-size:.8rem}.muted,small{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:.94rem}td,th{padding:10px;text-align:left;border-bottom:1px solid var(--line)}th{background:#edf4f5}.scroll{overflow:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}label{display:block;font-size:.9rem;font-weight:600}input,button{width:100%;font:inherit;padding:8px;border:1px solid #a7b7c6;border-radius:6px}button{background:#116b68;color:white;cursor:pointer;margin-top:14px}.metric{background:#f0f5f6;padding:14px;border-radius:8px}.metric strong{display:block;font-size:1.45rem}.formula{background:#f0f5f6;padding:12px;font-family:monospace;overflow:auto}a{color:#116b68}svg{width:100%;height:auto;display:block}figure{margin:16px 0}figcaption{font-size:.88rem;color:var(--muted)}@media print{body{background:white}main{padding:0}section,header{break-inside:avoid}button{display:none}}
+</style></head><body><aside style="padding:16px;margin:20px auto;border:1px solid #ccdce2;border-radius:8px;background:#f4f8fa;color:#142c3c;max-width:1100px"><strong>Portfolio edition — preliminary design.</strong> Engineering calculations and results are retained. Internal repository and historical evidence links are disabled in this public-facing copy. Not approved for manufacture. <a href="../index.html">Return to CAD-001 case study</a>.</aside><main>
+<header><div class="tag">CAD-001 · V2.1 · PHASE 14.01–14.06 · 28 NOV 2026</div><h1>Shaft design — loading, strength, fatigue and interfaces</h1><p>Industrial flanged bearing and shaft support assembly — conveyor drive shaft. Step CAD-001-V2.11; preliminary equilibrium calculations supporting V2.12. <strong>Design study, not manufacturing release.</strong></p><p><a href="Bearing_Selection_V2.html">Companion bearing selection report</a> · Existing housing CAD remains unchanged. · <a href="#phase14">Phase 14 engineering calculations</a></p></header>
+<section><h2>01 / Requirements and parameter rationale</h2><div class="scroll"><table><thead><tr><th>Parameter</th><th>Value</th><th>Reason / status</th></tr></thead><tbody>
+<tr><td>Shaft material</td><td>C45 steel</td><td>Previously approved candidate; machinability and strength. Heat treatment, yield strength and fatigue data not yet selected.</td></tr>
+<tr><td>Bearing seat diameter</td><td>25 mm</td><td>Interface with preliminary 6405 bearing. Does not prescribe the central shaft diameter; verify seat strength and fit.</td></tr>
+<tr><td>Support span L</td><td>300 mm</td><td>Proposed compact conveyor arrangement; measured between bearing reaction centres.</td></tr>
+<tr><td>Roller diameter D</td><td>100 mm</td><td>Proposed geometry for belt speed and torque-to-force conversion.</td></tr>
+<tr><td>Transmitted power</td><td>2.2 kW</td><td>Proposed representative drive power at shaft, not necessarily motor input power.</td></tr>
+<tr><td>Rotational speed n</td><td>1,500 rpm</td><td>Previously approved nominal bearing/shaft speed.</td></tr>
+<tr><td>Total radial roller force F</td><td>4,000 N</td><td>Proposed resultant at midspan, chosen to reproduce approved 2 kN radial reaction per bearing. Actual belt tension and forces must be verified.</td></tr>
+<tr><td>Load position a</td><td>150 mm from A</td><td>Assumed symmetric point-load approximation to roller force.</td></tr>
+<tr><td>Axial load</td><td>300 N</td><td>Previously approved; assigned to locating bearing A under ideal locating/floating arrangement.</td></tr>
+<tr><td>Drive-side overhang</td><td>50 mm</td><td>Proposed distance from bearing A centre to coupling load location; no transverse coupling force assumed in baseline.</td></tr>
+<tr><td>Design life</td><td>20,000 h</td><td>Previously approved basic bearing life; shaft fatigue requires separate verification.</td></tr>
+<tr><td>Temperature / environment</td><td>10–60 °C; moderate dust</td><td>Previously approved; thermal growth, seals and lubrication still to be designed.</td></tr></tbody></table></div>
+<p class="muted">The new span, roller diameter, power, radial resultant and overhang are preliminary design assumptions, not measured industrial values. A 100 mm roller at 1,500 rpm gives 7.85 m/s belt speed without slip; confirm application suitability before finalising speed or geometry.</p></section>
+<section><h2>02 / Free-body model and equations</h2><p>Ideal simple supports A (locating) and B (non-locating), transverse point load F acting at a from A, optional signed downward drive-side transverse force Q at x = −c. Model is one-plane static equilibrium; no bearing moments, self-weight, shock, distributed load or additional orthogonal forces unless included in the inputs. Positive reactions point upward.</p>
+<div class="formula">ΣFy = 0: RA + RB = F + Q<br>ΣMA = 0: RB × L − F × a + Q × c = 0<br>RB = (F × a − Q × c) / L<br>RA = F + Q − RB<br>M(A) = −Q × c<br>M(a) = RB × (L − a)<br>|M|max = max(|M(A)|, |M(a)|)<br>T = 60 × 1000 × PkW / (2πn) [N·m]<br>v = π × Dm × n / 60 [m/s]<br>ΔFbelt = 2T / Dm [N]</div>
+<p>Use metres for moments and N for force. Belt tension difference is a torque balance, not the same as the radial resultant; actual tight/slack-side tensions depend on belt wrap, directions and pre-tension. Baseline Q = 0. Torque is steady transmitted torque; start-up and overload factors are not included.</p>
+<div class="scroll"><table><thead><tr><th>Baseline calculation</th><th>Result</th></tr></thead><tbody><tr><td>RA = RB = 4,000 / 2</td><td>2,000 N each</td></tr><tr><td>Maximum bending moment = 2,000 × 0.150</td><td>300 N·m</td></tr><tr><td>Torque = 2,200 / (2π × 1,500 / 60)</td><td>14.01 N·m</td></tr><tr><td>Roller surface speed</td><td>7.85 m/s</td></tr><tr><td>Belt tension difference</td><td>280.11 N</td></tr><tr><td>Axial reaction magnitude (ideal)</td><td>A: 300 N; B: 0 N</td></tr></tbody></table></div></section>
+<section><h2>03 / Interactive loading calculator</h2><p>Adjust the assumptions to investigate reaction forces and bending moment. Outputs update immediately. Downward Q is positive; negative Q reverses direction. This calculator does not size the shaft or certify bearing life.</p><div class="grid">
+<label>Support span (mm)<input id="L" type="number" min="1" value="300"></label><label>Radial roller force (N)<input id="F" type="number" min="0" value="4000"></label><label>Load position (% of span)<input id="p" type="number" min="0" max="100" value="50"></label><label>Drive overhang (mm)<input id="c" type="number" min="0" value="50"></label><label>Drive transverse force Q (N)<input id="Q" type="number" step="100" value="0"></label><label>Axial load magnitude (N)<input id="ax" type="number" min="0" value="300"></label><label>Power at shaft (kW)<input id="P" type="number" min="0" step="0.1" value="2.2"></label><label>Speed (rpm)<input id="n" type="number" min="1" value="1500"></label><label>Roller diameter (mm)<input id="D" type="number" min="1" value="100"></label></div>
+<button id="reset">Reset preliminary design inputs</button><p id="status" role="status"></p><div id="metrics" class="grid" aria-live="polite"></div>
+<figure><svg id="diagram" viewBox="0 0 760 240" role="img" aria-label="Shaft free-body diagram"></svg><figcaption>Signed reactions and forces; drawing schematic, not a manufacturing geometry. Axial force is listed separately.</figcaption></figure>
+<figure><svg id="shear" viewBox="0 0 760 190" role="img" aria-label="Shear force diagram"></svg><figcaption>Shear force (N), positive upward force convention on the left segment.</figcaption></figure>
+<figure><svg id="moment" viewBox="0 0 760 190" role="img" aria-label="Bending moment diagram"></svg><figcaption>Bending moment (N·m); positive sagging plotted upward. Each diagram scales to its own extrema.</figcaption></figure>
+<noscript>JavaScript is required for the interactive inputs and diagrams. The baseline equations and results above remain readable.</noscript></section>
+<section><h2>04 / Parameter selection and next gate</h2><p>Retain 25 mm bearing seats provisionally, but use a stepped shaft with a separately calculated central diameter. Shaft shoulders must satisfy bearing abutment requirements; fillets, keyways and retaining grooves reduce fatigue strength. Recalculate bearing reactions and life if loading changes. A floating support must accommodate expansion without axial trapping. Keep housing geometry unchanged until shaft and bearing retention dimensions are verified.</p><div class="scroll"><table><thead><tr><th>Step</th><th>Deliverable</th></tr></thead><tbody><tr><td>V2.12</td><td>Verify load case, reaction equilibrium, shear and bending diagrams; add actual belt and coupling loads.</td></tr><tr><td>V2.13</td><td>Static shaft sizing for combined bending, torque and axial load.</td></tr><tr><td>V2.14</td><td>Rotating bending fatigue, stress concentration at shoulders, grooves and keyway; establish C45 material condition.</td></tr><tr><td>V2.15</td><td>Deflection, slope and stiffness checks for stepped shaft and bearing alignment.</td></tr><tr><td>V2.16</td><td>Fits, axial retention, ring/groove catalogue dimensions, seals and thermal expansion.</td></tr><tr><td>V2.17</td><td>Housing redesign driven by verified assembly dimensions.</td></tr></tbody></table></div></section>
+<section><h2>05 / Traceability and limitations</h2><p>Inputs originate from the approved CAD-001 V2.08 brief and proposed V2.11 shaft configuration. Calculations use elementary rigid-body statics and steady rotary power balance (derivations shown above). Bearing dimensions and life screening are recorded in the <a href="Bearing_Selection_V2.html">bearing calculation report</a>. No new manufacturer data or material strength values are assumed. No shaft stress or deflection acceptance claim is made in this revision.</p></section>
+<section id="phase14"><div class="tag">PHASE 14.01–14.06 · 28 NOV 2026</div><h2>Stepped shaft engineering and preliminary CAD design inputs</h2><p><strong>Design study; not manufacturing release.</strong> Original loading model above is retained as historical baseline. User approved normalized C45, static and fatigue safety factors ≥2, and three screening load cases. Ø45 is the current trial central diameter; Ø40 comparison retained. No shaft CAD exists yet. Housing AAC remains unchanged. <a href="Housing_Design_V2.html">Housing engineering report V2.3</a>.</p><nav><a href="#p14load">Loads</a> · <a href="#p14static">Static</a> · <a href="#p14fatigue">Fatigue</a> · <a href="#p14stiff">Stiffness</a> · <a href="#p14fit">Interfaces</a> · <a href="#p14cad">CAD register</a></nav><h3>14.01 — Requirements and material</h3><div class="scroll"><table><thead><tr><th>Parameter</th><th>Value / status</th></tr></thead><tbody><tr><td>Material</td><td>C45 +N (1.0503), approved condition; actual certificate pending</td></tr><tr><td>Yield / tensile strength</td><td>305 / 580 MPa provisional design inputs, verify product form and ruling section</td></tr><tr><td>E / ν / G</td><td>210 GPa / 0.30 / 80.77 GPa, representative</td></tr><tr><td>Density / thermal coefficient</td><td>7850 kg/m³ / 11.5 × 10⁻⁶ K⁻¹, assumed</td></tr><tr><td>Design factors</td><td>Static ≥2, fatigue ≥2; proposed fatigue reliability 99%</td></tr><tr><td>Life / speed</td><td>20,000 h; 1500 rpm; 1.8 billion revolutions if continuous</td></tr><tr><td>Bearing / geometry</td><td>6405, 25 × 80 × 21 mm; span 300 mm; roller Ø100; drive overhang 50</td></tr><tr><td>Environment</td><td>10–60 °C, moderate dust; seals and lubricant pending</td></tr></tbody></table></div><p>Material values are provisional engineering inputs from prior discussion, not a verified certificate. Reference supplier <a href="https://siderticino.it/en/steel-datasheets/c45/">C45 data</a>; confirm current specification before release.</p></section>
+<section id="p14load"><h2>14.02 — Loading and reaction cases</h2><div class="scroll"><table><thead><tr><th>Case</th><th>F (N)</th><th>RA = RB (N)</th><th>M (Nm)</th><th>T (Nm)</th><th>Fa (N)</th></tr></thead><tbody><tr><td>LC01</td><td>4000</td><td>2000</td><td>300</td><td>14.006</td><td>300</td></tr><tr><td>LC02</td><td>6000</td><td>3000</td><td>450</td><td>21.008</td><td>450</td></tr><tr><td>LC03</td><td>8000</td><td>4000</td><td>600</td><td>28.011</td><td>600</td></tr></tbody></table></div><p>LC01 continuous nominal; LC02 elevated sensitivity; LC03 severe static screen. Factors 1.5 and 2 are approved project assumptions, not standard-mandated. Q=0 baseline. Original signed coupling-load calculator above remains valid: RB=(Fa_position−Qc)/L, RA=F+Q−RB (here Fa_position means radial F times load position a, not axial force). M(A)=−Qc, M(a)=RB(L−a). T=60P/(2πn), P in watts. Axial load assigned to locating A only; internal force and torque paths must be mapped in final assembly.</p><p>At Ø100 roller, belt speed 7.854 m/s; tension difference 280.113 N. For illustrative parallel belt spans with radial resultant equal to sum, tensions 2140.056 and 1859.944 N. Actual wrap and pretension not known.</p><div class="p14calc" data-model="belt"><div class="grid"><label>Radial resultant (N)<input type="number" data-key="F" value="4000" min="0" max="20000" step="100"></label><label>Power (kW)<input type="number" data-key="P" value="2.2" min="0.1" max="20" step="0.1"></label><label>Speed (rpm)<input type="number" data-key="n" value="1500" min="100" max="10000" step="50"></label><label>Roller diameter (mm)<input type="number" data-key="D" value="100" min="30" max="500" step="1"></label></div><button type="button" data-reset>Reset design case</button><p class="muted" data-error role="status"></p><div class="grid" aria-live="polite"><div class="metric">Torque<strong data-out="t">—</strong></div><div class="metric">Surface speed<strong data-out="v">—</strong></div><div class="metric">Tension difference<strong data-out="diff">—</strong></div><div class="metric">Tight-side tension<strong data-out="tight">—</strong></div><div class="metric">Slack-side tension<strong data-out="slack">—</strong></div></div><svg data-plot viewBox="0 0 640 200" role="img" aria-label="Calculated engineering diagram"></svg></div><p>Negative slack tension invalidates the parallel-span assumption. Self-weight, roller weight, shock, orthogonal loading and actual coupling forces are omitted.</p></section>
+<section id="p14static"><h2>14.03 — Static strength</h2><p class="formula">σb=32M/(πd³); σax=4Fa/(πd²); τ=16T/(πd³); σVM=√[(Kb σb + Ka σax)² + 3(Ks τ)²]; Ns=Sy/σVM. Units N, mm, MPa.</p><p>Allowable stress 305/2=152.5 MPa. Initial smooth solid shaft uses Kb=Ka=Ks=1; worst surface bending and axial stresses additive. Conservative full torque and axial force at central section.</p><div class="scroll"><table><thead><tr><th>Diameter mm</th><th>LC01 Ns</th><th>LC02 Ns</th><th>LC03 Ns</th></tr></thead><tbody><tr><td>25</td><td>1.55</td><td>1.04</td><td>0.78</td></tr><tr><td>30</td><td>2.68</td><td>1.79</td><td>1.34</td></tr><tr><td>32</td><td>3.25</td><td>2.17</td><td>1.63</td></tr><tr><td>35</td><td>4.26</td><td>2.84</td><td>2.13</td></tr><tr><td>36</td><td>4.63</td><td>3.09</td><td>2.32</td></tr><tr><td>40</td><td>6.35</td><td>4.23</td><td>3.18</td></tr><tr><td>45</td><td>9.04</td><td>6.02</td><td>4.52</td></tr><tr><td>50</td><td>12.39</td><td>8.26</td><td>6.19</td></tr></tbody></table></div><div class="p14calc" data-model="static"><div class="grid"><label>Diameter (mm)<input type="number" data-key="d" value="40" min="15" max="80" step="0.5"></label><label>Load multiplier<input type="number" data-key="f" value="2" min="1" max="3" step="0.1"></label><label>Yield strength (MPa)<input type="number" data-key="sy" value="305" min="150" max="800" step="5"></label><label>Required safety factor<input type="number" data-key="n" value="2" min="1" max="5" step="0.1"></label><label>Bending concentration<input type="number" data-key="kb" value="1" min="1" max="4" step="0.1"></label><label>Axial concentration<input type="number" data-key="ka" value="1" min="1" max="4" step="0.1"></label><label>Torsion concentration<input type="number" data-key="ks" value="1" min="1" max="4" step="0.1"></label></div><button type="button" data-reset>Reset design case</button><p class="muted" data-error role="status"></p><div class="grid" aria-live="polite"><div class="metric">Nominal bending<strong data-out="b">—</strong></div><div class="metric">Nominal axial<strong data-out="a">—</strong></div><div class="metric">Nominal torsion<strong data-out="t">—</strong></div><div class="metric">Equivalent stress<strong data-out="vm">—</strong></div><div class="metric">Static safety factor<strong data-out="sf">—</strong></div><div class="metric">Required diameter<strong data-out="dmin">—</strong></div><div class="metric">Screening result<strong data-out="status">—</strong></div></div><svg data-plot viewBox="0 0 640 200" role="img" aria-label="Calculated engineering diagram"></svg></div><p>Ø40 LC03: bending 95.493 MPa, axial 0.477 MPa, shear 2.229 MPa, equivalent approximately 96.048 MPa; Ns≈3.18. Ø25 journals do not experience midspan moment under baseline. At 10.5 mm inboard of A under LC03, M=42 Nm. Local concentration screening is provided below. Transverse shear, press fits, and notch geometry require further analysis.</p></section>
+<section id="p14fatigue"><h2>14.04 — Rotating bending fatigue</h2><p>Fixed radial force in space produces fully reversed surface bending (R=−1), with steady torque and axial stress assumed. 1500 × 60 × 20000 = 1.8 × 10⁹ revolutions, not a guaranteed endurance life.</p><p class="formula">Se′=0.5 Sut; ka=4.51 Sut^−0.265 (MPa, machined); kb=1.24 d^−0.107 (2.79–51 mm); Se=Se′ ka kb kc kd ke kmisc. For bending kc=1, kd=1 assumed, ke=0.814 for 99%, kmisc=1 provisional.</p><p>At Ø40, ka=0.8353, kb=0.8356, Se=164.78 MPa. Distortion-energy modified Goodman: σ′a=Kfb·32Ma/(πd³); σ′m=√[(Kta·4Fa/(πd²))²+3(Kts·16Tm/(πd³))²]; Nf=1/(σ′a/Se+σ′m/Sut). Kf=1+q(Kt−1). Mean factors use elastic Kt for conservative screening, not a nonlinear notch analysis.</p><div class="scroll"><table><thead><tr><th>Diameter mm</th><th>Se MPa</th><th>LC01 Nf</th><th>LC02 Nf</th><th>LC03 Nf</th></tr></thead><tbody><tr><td>32</td><td>168.76</td><td>1.79</td><td>1.19</td><td>0.89</td></tr><tr><td>35</td><td>167.15</td><td>2.32</td><td>1.55</td><td>1.16</td></tr><tr><td>36</td><td>166.64</td><td>2.51</td><td>1.68</td><td>1.26</td></tr><tr><td>40</td><td>164.78</td><td>3.41</td><td>2.27</td><td>1.71</td></tr><tr><td>45</td><td>162.71</td><td>4.80</td><td>3.20</td><td>2.40</td></tr><tr><td>50</td><td>160.89</td><td>6.51</td><td>4.34</td><td>3.25</td></tr></tbody></table></div><div class="p14calc" data-model="fatigue"><div class="grid"><label>Diameter (mm)<input type="number" data-key="d" value="45" min="2.79" max="51" step="0.1"></label><label>Load multiplier<input type="number" data-key="f" value="1" min="1" max="3" step="0.1"></label><label>Tensile strength (MPa)<input type="number" data-key="sut" value="580" min="400" max="1000" step="10"></label><label>Reliability factor (99%=0.814)<input type="number" data-key="ke" value="0.814" min="0.5" max="1" step="0.001"></label><label>Miscellaneous factor<input type="number" data-key="misc" value="1" min="0.3" max="1" step="0.05"></label><label>Bending fatigue concentration<input type="number" data-key="kfb" value="1" min="1" max="4" step="0.05"></label><label>Axial elastic concentration<input type="number" data-key="kta" value="1" min="1" max="4" step="0.05"></label><label>Torsion elastic concentration<input type="number" data-key="kts" value="1" min="1" max="4" step="0.05"></label></div><button type="button" data-reset>Reset design case</button><p class="muted" data-error role="status"></p><div class="grid" aria-live="polite"><div class="metric">Surface factor<strong data-out="ka">—</strong></div><div class="metric">Size factor<strong data-out="kb">—</strong></div><div class="metric">Corrected endurance limit<strong data-out="se">—</strong></div><div class="metric">Alternating stress<strong data-out="sa">—</strong></div><div class="metric">Mean equivalent stress<strong data-out="sm">—</strong></div><div class="metric">Fatigue safety factor<strong data-out="nf">—</strong></div><div class="metric">Screening result<strong data-out="status">—</strong></div></div><svg data-plot viewBox="0 0 640 200" role="img" aria-label="Calculated engineering diagram"></svg></div><p>Reliability factors: 50%=1, 90%=0.897, 95%=0.868, 99%=0.814 (empirical). LC02/03 fatigue values illustrate continuous recurrence, not cumulative damage assessment. At LC01 with steady concentration factors 1, maximum illustrative Kfb for Nf=2 is 1.71 for Ø40 and 2.41 for Ø45.</p><h3>Local bearing-seat and notch screening</h3><div class="p14calc" data-model="local"><div class="grid"><label>Local root diameter (mm)<input type="number" data-key="d" value="25" min="10" max="51" step="0.1"></label><label>Inboard distance from A (mm)<input type="number" data-key="x" value="10.5" min="0" max="150" step="0.5"></label><label>Signed transverse coupling load (N)<input type="number" data-key="Q" value="0" min="-2000" max="2000" step="100"></label><label>Nominal load multiplier<input type="number" data-key="f" value="1" min="1" max="2" step="0.1"></label><label>Illustrative theoretical concentration<input type="number" data-key="kt" value="2" min="1" max="4" step="0.1"></label><label>Bending notch sensitivity<input type="number" data-key="q" value="0.8" min="0" max="1" step="0.05"></label></div><button type="button" data-reset>Reset design case</button><p class="muted" data-error role="status"></p><div class="grid" aria-live="polite"><div class="metric">Local moment<strong data-out="m">—</strong></div><div class="metric">Fatigue concentration<strong data-out="kf">—</strong></div><div class="metric">Peak elastic equivalent stress<strong data-out="vm">—</strong></div><div class="metric">Static safety factor<strong data-out="ns">—</strong></div><div class="metric">Fatigue safety factor<strong data-out="nf">—</strong></div></div><svg data-plot viewBox="0 0 640 200" role="img" aria-label="Calculated engineering diagram"></svg></div><p>Local A section M=|−50Q+(2000f+50Q/300)x| Nmm, fixed baseline span and midspan load. Full scaled axial force and torque conservatively assumed. The common Kt is illustrative; real shoulder, groove and keyway require separate factors, root dimensions, contact and fretting checks. No survival guarantee at 1.8 billion cycles.</p></section>
+<section id="p14stiff"><h2>14.05 — Deflection and stiffness</h2><p class="formula">I=πd⁴/64; δ=FL³/(48EI); |θ|=FL²/(16EI). Symmetric stepped beam with half-span l and inboard journal length b: δ=F/(6E)[b³/Ij+(l³−b³)/Ic]; |θ|=F/(4E)[b²/Ij+(l²−b²)/Ic].</p><div class="scroll"><table><thead><tr><th>Diameter mm</th><th>I mm⁴</th><th>LC01 δ mm</th><th>LC02 δ mm</th><th>LC03 δ mm</th></tr></thead><tbody><tr><td>25</td><td>19175</td><td>0.55877</td><td>0.83816</td><td>1.11754</td></tr><tr><td>32</td><td>51472</td><td>0.20816</td><td>0.31224</td><td>0.41632</td></tr><tr><td>35</td><td>73662</td><td>0.14545</td><td>0.21818</td><td>0.29090</td></tr><tr><td>40</td><td>125664</td><td>0.08526</td><td>0.12789</td><td>0.17052</td></tr><tr><td>45</td><td>201289</td><td>0.05323</td><td>0.07984</td><td>0.10646</td></tr><tr><td>50</td><td>306796</td><td>0.03492</td><td>0.05238</td><td>0.06985</td></tr></tbody></table></div><p>Ø45 gives 60.18% greater sectional I and 37.57% lower uniform deflection than Ø40. Corrected arithmetic: Ø45 LC01/02/03 uniform deflections 0.05323 / 0.07984 / 0.10646 mm (these supersede rounded earlier chat values). Trial limit 0.10 mm proposed for nominal/elevated operation; severe case is static screening. Verify bearing slope against actual manufacturer and assembly requirements.</p><div class="p14calc" data-model="stiff"><div class="grid"><label>Central diameter (mm)<input type="number" data-key="d" value="45" min="25" max="80" step="0.5"></label><label>Journal diameter (mm)<input type="number" data-key="j" value="25" min="10" max="45" step="0.5"></label><label>Inboard journal length each side (mm)<input type="number" data-key="b" value="10.5" min="0" max="100" step="0.5"></label><label>Bearing span (mm)<input type="number" data-key="L" value="300" min="100" max="800" step="10"></label><label>Central force (N)<input type="number" data-key="F" value="4000" min="100" max="20000" step="100"></label><label>Young modulus (GPa)<input type="number" data-key="E" value="210" min="150" max="230" step="5"></label><label>Trial deflection limit (mm)<input type="number" data-key="limit" value="0.1" min="0.01" max="1" step="0.01"></label></div><button type="button" data-reset>Reset design case</button><p class="muted" data-error role="status"></p><div class="grid" aria-live="polite"><div class="metric">Central second moment<strong data-out="i">—</strong></div><div class="metric">Uniform deflection<strong data-out="u">—</strong></div><div class="metric">Stepped deflection<strong data-out="s">—</strong></div><div class="metric">Stepped bearing slope<strong data-out="theta">—</strong></div><div class="metric">Slope in degrees<strong data-out="deg">—</strong></div><div class="metric">Screening result<strong data-out="status">—</strong></div></div><svg data-plot viewBox="0 0 640 200" role="img" aria-label="Calculated engineering diagram"></svg></div><p>Ideal Euler–Bernoulli bending; no bearing/support compliance, shear deflection, actual intermediate Ø35 sections, distributed roller force or dynamics. Final model should integrate the actual stepped geometry and verify alignment.</p></section>
+<section id="p14fit"><h2>14.06 — Bearing interfaces, fits and retention</h2><p>Candidate 6405 manufacturer reference <a href="https://koyo.jtekt.co.jp/en/products/detail/print.php?pno=6405">JTEKT product catalogue</a>. Prior discussion recorded da min 33 mm, Da max 72 mm, ra max 1.5 mm; verify exact supplier variant and actual inner-ring contact dimensions. Trial Ø35 shoulder and R1 bearing fillet satisfy these provisional dimensional bounds; Ø45 central transition R2 positioned away from bearing. Contact, cage clearance and fatigue not established by bounds alone.</p><figure><svg viewBox="0 0 640 220" role="img" aria-label="Symmetric preliminary shaft with journals and shoulders"><path d="M20 96H75V90H120V80H165V65H475V80H520V90H565V96H620V124H565V130H520V140H475V155H165V140H120V130H75V124H20Z" fill="#b7cedc" stroke="#536477" stroke-width="2"/><path d="M5 110H635" stroke="#536477" stroke-dasharray="10 4 2 4"/><g font-size="13" fill="#172b40" text-anchor="middle"><text x="320" y="105">Ø45 central</text><text x="142" y="65">Ø35</text><text x="497" y="65">Ø35</text><text x="97" y="80">Ø25</text><text x="542" y="80">Ø25</text><text x="320" y="200">300 mm bearing reaction span</text><text x="320" y="216">Ends and axial lengths TBD</text></g><path d="M97 165V185H542V165" stroke="#536477" fill="none"/></svg><figcaption>Conceptual axisymmetric blank, not to scale; groove and drive extension geometry not finalized.</figcaption></figure><div class="p14calc" data-model="fit"><div class="grid"><label>Shoulder diameter (mm)<input type="number" data-key="D" value="35" min="25" max="50" step="0.1"></label><label>Bearing fillet (mm)<input type="number" data-key="r" value="1" min="0.1" max="4" step="0.1"></label><label>Shaft lower deviation (µm)<input type="number" data-key="slo" value="2" min="-30" max="40" step="1"></label><label>Shaft upper deviation (µm)<input type="number" data-key="shi" value="15" min="-30" max="60" step="1"></label><label>Bearing bore lower deviation (µm)<input type="number" data-key="blo" value="-10" min="-40" max="10" step="1"></label><label>Bearing bore upper deviation (µm)<input type="number" data-key="bhi" value="0" min="-30" max="20" step="1"></label></div><button type="button" data-reset>Reset design case</button><p class="muted" data-error role="status"></p><div class="grid" aria-live="polite"><div class="metric">Radial shoulder height<strong data-out="h">—</strong></div><div class="metric">D/d<strong data-out="ratio">—</strong></div><div class="metric">r/d<strong data-out="rd">—</strong></div><div class="metric">Margin above candidate da<strong data-out="da">—</strong></div><div class="metric">Margin below candidate ra<strong data-out="ra">—</strong></div><div class="metric">Minimum interference<strong data-out="imin">—</strong></div><div class="metric">Maximum interference<strong data-out="imax">—</strong></div></div><svg data-plot viewBox="0 0 640 200" role="img" aria-label="Calculated engineering diagram"></svg></div><p>Ø25 k6 provisional limits 25.002–25.015 mm; normal bearing bore assumed 24.990–25.000 mm; 2–25 µm diametral interference. Confirm ISO 286, bearing tolerance class, load, temperature and residual radial clearance (CN/C3 pending). Both inner rings retained to shaft; floating outer ring must slide in a separately designed housing B.</p><h3>External retention candidate</h3><div class="scroll"><table><thead><tr><th>Parameter</th><th>Trial value</th></tr></thead><tbody><tr><td>Ring</td><td>DIN 471-25; supplier confirmation required</td></tr><tr><td>Groove root / width</td><td>23.9 / 1.30 mm</td></tr><tr><td>Ring thickness</td><td>1.20 mm</td></tr><tr><td>Radial depth</td><td>0.55 mm</td></tr><tr><td>Published candidate minimum end margin</td><td>1.70 mm (not independently verified here)</td></tr><tr><td>Project trial minimum end margin</td><td>3.00 mm</td></tr><tr><td>Spacer / thrust washer</td><td>Dimensions TBD; contact inner ring only</td></tr></tbody></table></div><p>Do not machine groove until ring supplier data, capacity, axial stack, root fatigue and installation access checked. Drive coupling type and keyway remain undecided.</p><div class="p14calc" data-model="thermal"><div class="grid"><label>Support span (mm)<input type="number" data-key="L" value="300" min="100" max="1000" step="10"></label><label>Shaft temperature (°C)<input type="number" data-key="ts" value="60" min="10" max="60" step="1"></label><label>Support temperature (°C)<input type="number" data-key="th" value="30" min="10" max="60" step="1"></label><label>Expansion coefficient (µm/m/K)<input type="number" data-key="alpha" value="11.5" min="8" max="18" step="0.1"></label><label>Assembly allowance per direction (mm)<input type="number" data-key="a" value="0.2" min="0" max="1" step="0.01"></label><label>Manufacturing allowance (mm)<input type="number" data-key="m" value="0.15" min="0" max="1" step="0.01"></label><label>Reserve (mm)<input type="number" data-key="r" value="0.1" min="0" max="1" step="0.01"></label></div><button type="button" data-reset>Reset design case</button><p class="muted" data-error role="status"></p><div class="grid" aria-live="polite"><div class="metric">Free growth from 20°C<strong data-out="g">—</strong></div><div class="metric">Relative displacement<strong data-out="rel">—</strong></div><div class="metric">Required travel per direction<strong data-out="req">—</strong></div><div class="metric">Rounded total travel<strong data-out="total">—</strong></div></div><svg data-plot viewBox="0 0 640 200" role="img" aria-label="Calculated engineering diagram"></svg></div><p>Equal expansion coefficients assumed. Nominal differential case 60/30°C gives 0.1035 mm; plus allowances gives 0.5535 mm per direction, rounded 0.6 each, 1.2 mm total. Full 10–60°C independent temperature extremes give 0.1725 mm differential and 0.6225 mm requirement (round 0.7 each, 1.4 total); therefore 1.2 mm is not sufficient for every assumed extreme with all allowances. Resolve real temperature correlation before final travel selection.</p></section>
+<section id="p14cad"><h2>Initial CAD parameter register — Phase 14.07</h2><div class="scroll"><table><thead><tr><th>Spreadsheet alias</th><th>Trial value</th><th>Status</th></tr></thead><tbody><tr><td>CentralDiameter</td><td>45 mm</td><td>Selected preliminary candidate</td></tr><tr><td>BearingSeatDiameter</td><td>25 mm</td><td>Interface</td></tr><tr><td>ShoulderDiameter</td><td>35 mm</td><td>Trial</td></tr><tr><td>BearingWidth</td><td>21 mm</td><td>Candidate 6405</td></tr><tr><td>BearingSpan</td><td>300 mm</td><td>Reaction centre distance</td></tr><tr><td>BearingFilletRadius</td><td>1 mm</td><td>Trial</td></tr><tr><td>CentralFilletRadius</td><td>2 mm</td><td>Trial</td></tr><tr><td>DriveOverhang</td><td>50 mm</td><td>Coupling force location; not shaft end</td></tr><tr><td>RetainingGrooveDiameter</td><td>23.9 mm</td><td>Candidate; defer cutting</td></tr><tr><td>RetainingGrooveWidth</td><td>1.30 mm</td><td>Candidate; defer cutting</td></tr><tr><td>RingEndMargin</td><td>3 mm</td><td>Trial minimum</td></tr></tbody></table></div><p>Create a new independent FreeCAD document, spreadsheet and fully constrained axial profile for revolution. Establish shaft axis, bearing-centre locations and actual axial segment lengths first; do not invent overall length or coupling dimensions. Defer grooves, keyway and final fits until geometry validation. Preserve housing AAC and V1 files.</p><h3>References and verification boundaries</h3><p>Mechanical methods: elementary beam theory and distortion-energy/modified Goodman screening; Budynas &amp; Nisbett, Shigley's Mechanical Engineering Design (Marin corrections, notch sensitivity, shaft design); <a href="https://mechanics.ju.se/SolidMechanics/Fatigue.html">Jönköping University fatigue notes</a>. Supplier links are reference leads from prior discussion, not fresh verification. ISO 286 and DIN 471 dimensions require controlled tables and purchased-part data. All calculator inputs remain editable and offline; no external dependencies. Pending final geometry, supplier verification, load spectrum, stiffness/alignment, actual material certificate, bearing clearance, axial retention, structural simulation and manufacturing review.</p></section>
+
+<style id="cad-fem-visual-style">
+.cad-fem-section {
+    margin:42px 0;
+    padding-top:16px;
+    border-top:2px solid #d5dee7;
+}
+.cad-fem-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px;
+    margin:24px 0;
+}
+.cad-fem-figure {
+    margin:0;
+    padding:12px;
+    border:1px solid #d5dee7;
+    background:#fff;
+    break-inside:avoid;
+}
+.cad-fem-figure img {
+    display:block;
+    width:100%;
+    height:auto;
+}
+.cad-fem-figure figcaption {
+    padding:12px 4px 4px;
+    font-size:13px;
+    line-height:1.55;
+    color:#526579;
+}
+.cad-fem-figure figcaption strong {
+    display:block;
+    color:#17324d;
+    margin-bottom:5px;
+}
+.cad-fem-note {
+    background:#f3f6f9;
+    border-left:3px solid #8295a8;
+    padding:15px 20px;
+    margin:18px 0;
+}
+@media(max-width:850px) {
+    .cad-fem-grid {
+        grid-template-columns:1fr;
+    }
+}
+@media print {
+    .cad-fem-grid {
+        grid-template-columns:1fr;
+    }
+}
+</style>
+<section id="fem-visual-evidence-79g05" class="cad-fem-section"><h2>Finite Element Analysis — Visual Evidence</h2><p>The following FEM images document the earlier independent LC01 shaft analysis and support sensitivity investigation.</p><div class="cad-fem-grid">
+<figure class="cad-fem-figure">
+  <a href="../Images/FEM/LC01_Independent/LC01_Mesh.png" target="_blank" rel="noopener">
+    <img src="../Images/FEM/LC01_Independent/LC01_Mesh.png"
+         alt="Shaft finite element mesh"
+         loading="lazy">
+  </a>
+  <figcaption>
+    <strong>Shaft finite element mesh</strong>
+    <span>Earlier LC01 independent shaft FEM visualization. See the original image legend and annotations for the displayed quantity and scale.</span>
+  </figcaption>
+</figure>
+
+<figure class="cad-fem-figure">
+  <a href="../Images/FEM/LC01_Independent/LC01_Boundary_Conditions.png" target="_blank" rel="noopener">
+    <img src="../Images/FEM/LC01_Independent/LC01_Boundary_Conditions.png"
+         alt="Shaft loading and boundary conditions"
+         loading="lazy">
+  </a>
+  <figcaption>
+    <strong>Shaft loading and boundary conditions</strong>
+    <span>Earlier LC01 independent shaft FEM visualization. See the original image legend and annotations for the displayed quantity and scale.</span>
+  </figcaption>
+</figure>
+
+<figure class="cad-fem-figure">
+  <a href="../Images/FEM/LC01_Independent/LC01_Von_Mises_Stress.png" target="_blank" rel="noopener">
+    <img src="../Images/FEM/LC01_Independent/LC01_Von_Mises_Stress.png"
+         alt="Shaft von Mises stress"
+         loading="lazy">
+  </a>
+  <figcaption>
+    <strong>Shaft von Mises stress</strong>
+    <span>Earlier LC01 independent shaft FEM visualization. See the original image legend and annotations for the displayed quantity and scale.</span>
+  </figcaption>
+</figure>
+
+<figure class="cad-fem-figure">
+  <a href="../Images/FEM/LC01_Independent/LC01_Total_Displacement.png" target="_blank" rel="noopener">
+    <img src="../Images/FEM/LC01_Independent/LC01_Total_Displacement.png"
+         alt="Shaft total displacement"
+         loading="lazy">
+  </a>
+  <figcaption>
+    <strong>Shaft total displacement</strong>
+    <span>Earlier LC01 independent shaft FEM visualization. See the original image legend and annotations for the displayed quantity and scale.</span>
+  </figcaption>
+</figure>
+
+<figure class="cad-fem-figure">
+  <a href="../Images/FEM/LC01_Independent/LC01_Axial_Stress.png" target="_blank" rel="noopener">
+    <img src="../Images/FEM/LC01_Independent/LC01_Axial_Stress.png"
+         alt="Shaft axial stress"
+         loading="lazy">
+  </a>
+  <figcaption>
+    <strong>Shaft axial stress</strong>
+    <span>Earlier LC01 independent shaft FEM visualization. See the original image legend and annotations for the displayed quantity and scale.</span>
+  </figcaption>
+</figure>
+
+<figure class="cad-fem-figure">
+  <a href="../Images/FEM/LC01_Independent/LC01_Z_Displacement.png" target="_blank" rel="noopener">
+    <img src="../Images/FEM/LC01_Independent/LC01_Z_Displacement.png"
+         alt="Shaft vertical displacement"
+         loading="lazy">
+  </a>
+  <figcaption>
+    <strong>Shaft vertical displacement</strong>
+    <span>Earlier LC01 independent shaft FEM visualization. See the original image legend and annotations for the displayed quantity and scale.</span>
+  </figcaption>
+</figure>
+
+<figure class="cad-fem-figure">
+  <a href="../Images/FEM/LC01_Independent/LC01_Deformed_Shaft.png" target="_blank" rel="noopener">
+    <img src="../Images/FEM/LC01_Independent/LC01_Deformed_Shaft.png"
+         alt="Deformed shaft"
+         loading="lazy">
+  </a>
+  <figcaption>
+    <strong>Deformed shaft</strong>
+    <span>Earlier LC01 independent shaft FEM visualization. See the original image legend and annotations for the displayed quantity and scale.</span>
+  </figcaption>
+</figure>
+
+<figure class="cad-fem-figure">
+  <a href="../Images/FEM/LC01_Sensitivity/LC01_Support_Sensitivity.png" target="_blank" rel="noopener">
+    <img src="../Images/FEM/LC01_Sensitivity/LC01_Support_Sensitivity.png"
+         alt="Shaft support-condition sensitivity"
+         loading="lazy">
+  </a>
+  <figcaption>
+    <strong>Shaft support-condition sensitivity</strong>
+    <span>Existing LC01 comparison of idealized support conditions. Refer to the original image legend.</span>
+  </figcaption>
+</figure>
+</div><div class="cad-fem-note"><strong>Engineering limitations</strong><p>These historical LC01 images are retained as analysis-development evidence. They are not contours from the later M02 S04 combined-load solution or the final M03 central convergence model. The validated numerical sections remain authoritative for those later analyses. Global peak stress convergence and final physical bearing contact remain unverified.</p></div></section>
+</main><script>
+const defaults={L:300,F:4000,p:50,c:50,Q:0,ax:300,P:2.2,n:1500,D:100},$=id=>document.getElementById(id),f=(x,d=2)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),txt=(x,y,t,anchor='middle',color='#172b40')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+color+'" font-size="13">'+t+'</text>',line=(x1,y1,x2,y2,color='#536477',w=1)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+w+'"/>',arrow=(x,y1,y2,color)=>line(x,y1,x,y2,color,2)+'<path d="M'+(x-5)+' '+(y2+Math.sign(y1-y2)*9)+' L'+x+' '+y2+' L'+(x+5)+' '+(y2+Math.sign(y1-y2)*9)+'" fill="none" stroke="'+color+'" stroke-width="2"/>';
+function run(){const v=Object.fromEntries(Object.keys(defaults).map(k=>[k,$(k).value===''?NaN:Number($(k).value)]));if(Object.values(v).some(x=>!Number.isFinite(x))||v.L<=0||v.n<=0||v.D<=0||v.p<0||v.p>100||[v.F,v.c,v.ax,v.P].some(x=>x<0)){$('status').textContent='Enter valid finite inputs; span, speed and diameter must be positive.';['metrics','diagram','shear','moment'].forEach(k=>$(k).innerHTML='');return;}const a=v.L*v.p/100,rb=(v.F*a-v.Q*v.c)/v.L,ra=v.F+v.Q-rb,ma=-v.Q*v.c/1000,ml=rb*(v.L-a)/1000,mmax=Math.max(Math.abs(ma),Math.abs(ml)),t=60000*v.P/(2*Math.PI*v.n),speed=Math.PI*v.D/1000*v.n/60,delta=2000*t/v.D,eq=ra+rb-v.F-v.Q,meq=rb*v.L-v.F*a+v.Q*v.c;$('status').textContent=(ra<0||rb<0?'Reaction reverses direction: verify load path and bearing mounting. ':'')+'Re-evaluate bearing load and fatigue life when inputs change.';
+const items=[['Reaction A',f(ra,1)+' N'],['Reaction B',f(rb,1)+' N'],['Maximum absolute bending',f(mmax)+' N·m'],['Transmitted torque',f(t)+' N·m'],['Roller surface speed',f(speed)+' m/s'],['Belt tension difference',f(delta)+' N'],['Axial reaction A (magnitude)',f(v.ax,0)+' N'],['Axial reaction B (ideal)','0 N'],['Force balance residual',f(eq,6)+' N'],['Moment balance residual',f(meq/1000,6)+' N·m']];$('metrics').innerHTML=items.map(([k,val])=>'<div class="metric">'+k+'<strong>'+val+'</strong></div>').join('');
+const x=z=>65+(z+v.c)/(v.L+v.c)*630,A=x(0),B=x(v.L),C=x(a),O=x(-v.c),blue='#116b68',red='#ad3535';let d=line(O,110,B,110,'#172b40',5)+[A,B].map(xx=>'<path d="M'+xx+' 113 l-13 20 h26 Z" fill="#94a3b8"/>').join('')+arrow(C,40,105,red)+txt(C,26,'F = '+f(v.F,0)+' N')+arrow(A,ra>=0?180:145,ra>=0?136:188,blue)+arrow(B,rb>=0?180:145,rb>=0?136:188,blue)+txt(A,207,'A: '+f(ra,0)+' N')+txt(B,207,'B: '+f(rb,0)+' N')+txt((A+B)/2,230,'L = '+f(v.L,0)+' mm; a = '+f(a,0)+' mm');if(v.Q!==0)d+=arrow(O,v.Q>0?50:105,v.Q>0?105:50,red)+txt(O,38,'Q = '+f(v.Q,0)+' N');else d+=txt(O,85,'Drive', 'start');$('diagram').innerHTML=d;
+function plot(id,points,unit,title){const max=Math.max(1,...points.map(p=>Math.abs(p[1]))),y=z=>95-z/max*56,poly=points.map(p=>x(p[0])+','+y(p[1])).join(' ');$(id).innerHTML=txt(380,16,title)+line(O,95,B,95,'#9aa9b5')+'<polygon points="'+O+',95 '+poly+' '+B+',95" fill="#116b68" opacity=".13"/><polyline points="'+poly+'" fill="none" stroke="#116b68" stroke-width="2.5"/>'+txt(O,181,'−'+f(v.c,0)+' mm','start')+txt(B,181,f(v.L,0)+' mm','end')+txt(380,166,'Scale ±'+f(max,1)+' '+unit);}
+plot('shear',[[-v.c,0],[-v.c,-v.Q],[0,-v.Q],[0,ra-v.Q],[a,ra-v.Q],[a,-rb],[v.L,-rb],[v.L,0]],'N','Shear force');plot('moment',[[-v.c,0],[0,ma],[a,ml],[v.L,0]],'N·m','Bending moment');}
+Object.keys(defaults).forEach(k=>$(k).addEventListener('input',run));$('reset').addEventListener('click',()=>{Object.keys(defaults).forEach(k=>$(k).value=defaults[k]);run()});run();
+</script><script>(()=>{const pi=Math.PI,I=d=>pi*d**4/64,T=14005.635,f=(v,d=3)=>Number.isFinite(v)?v.toFixed(d):'—',mm=v=>f(v,5)+' mm',mp=v=>f(v,2)+' MPa',sf=v=>f(v,3),se=d=>290*4.51*580**(-.265)*1.24*d**(-.107)*.814;
+function staticStress(d,v){const b=32*300000*v.f/(pi*d**3),a=1200*v.f/(pi*d**2),t=16*T*v.f/(pi*d**3);return {b,a,t,vm:Math.hypot(v.kb*b+v.ka*a,Math.sqrt(3)*v.ks*t)}}
+const models={
+belt:v=>{const t=60000*v.P/(2*pi*v.n),diff=2000*t/v.D;return {t:f(t)+' Nm',v:f(pi*v.D*v.n/60000)+' m/s',diff:f(diff)+' N',tight:f((v.F+diff)/2)+' N',slack:f((v.F-diff)/2)+' N'+(v.F<diff?' (invalid assumption)':'')}},
+static:v=>{const s=staticStress(v.d,v);let l=1,h=200;for(let i=0;i<60;i++){const m=(l+h)/2;if(staticStress(m,v).vm>v.sy/v.n)l=m;else h=m}return {b:mp(s.b),a:mp(s.a),t:mp(s.t),vm:mp(s.vm),sf:sf(v.sy/s.vm),dmin:mm(h),status:v.sy/s.vm>=v.n?'PASS':'REVIEW',plot:[{name:'Equivalent stress',value:s.vm},{name:'Allowable',value:v.sy/v.n}]}},
+fatigue:v=>{const ka=4.51*v.sut**(-.265),kb=Math.min(1,1.24*v.d**(-.107)),e=.5*v.sut*ka*kb*v.ke*v.misc,sa=v.kfb*32*300000*v.f/(pi*v.d**3),sm=Math.hypot(v.kta*1200*v.f/(pi*v.d**2),Math.sqrt(3)*v.kts*16*T*v.f/(pi*v.d**3)),n=1/(sa/e+sm/v.sut);return {ka:f(ka,4),kb:f(kb,4),se:mp(e),sa:mp(sa),sm:mp(sm),nf:sf(n),status:n>=2?'PASS':'REVIEW',goodman:{e,sa,sm,sut:v.sut}}},
+local:v=>{const m=Math.abs(-50*v.Q+(2000*v.f+50*v.Q/300)*v.x),b=32*m/(pi*v.d**3),a=1200*v.f/(pi*v.d**2),t=16*T*v.f/(pi*v.d**3),k=1+v.q*(v.kt-1),vm=v.kt*Math.hypot(b+a,Math.sqrt(3)*t),mean=v.kt*Math.hypot(a,Math.sqrt(3)*t);return {m:f(m/1000)+' Nm',kf:sf(k),vm:mp(vm),ns:sf(305/vm),nf:sf(1/(k*b/se(v.d)+mean/580))}},
+stiff:v=>{if(v.b>v.L/2)throw Error('Inboard journal length cannot exceed half-span.');const l=v.L/2,E=v.E*1000,u=v.F*v.L**3/(48*E*I(v.d)),s=v.F/(6*E)*(v.b**3/I(v.j)+(l**3-v.b**3)/I(v.d)),theta=v.F/(4*E)*(v.b**2/I(v.j)+(l**2-v.b**2)/I(v.d));return {i:f(I(v.d),2)+' mm⁴',u:mm(u),s:mm(s),theta:f(theta*1000,4)+' mrad',deg:f(theta*180/pi,5)+'°',status:s<=v.limit?'PASS':'REVIEW',plot:[{name:'Uniform',value:u},{name:'Stepped',value:s},{name:'Trial limit',value:v.limit}]}},
+fit:v=>{if(v.slo>v.shi||v.blo>v.bhi)throw Error('Lower deviations must not exceed upper deviations.');return {h:mm((v.D-25)/2),ratio:f(v.D/25),rd:f(v.r/25),da:mm(v.D-33),ra:mm(1.5-v.r),imin:f(v.slo-v.bhi,1)+' µm',imax:f(v.shi-v.blo,1)+' µm'}},
+thermal:v=>{const g=v.alpha*1e-6*v.L*(v.ts-20),rel=v.alpha*1e-6*v.L*(v.ts-v.th),req=Math.abs(rel)+v.a+v.m+v.r;return {g:mm(g),rel:mm(rel),req:mm(req),total:mm(2*Math.ceil((req-1e-12)*10)/10)}}};
+function plot(svg,r){if(r.goodman){const {e,sa,sm,sut}=r.goodman,X=Math.max(sut,sm*1.1),Y=Math.max(e,sa*1.1),x=v=>55+550*v/X,y=v=>165-140*v/Y;svg.innerHTML='<path d="M55 15V165H615" fill="none" stroke="#536477"/><path d="M55 '+y(e)+'L'+x(sut)+' 165" stroke="#b96c16" stroke-width="2"/><path d="M55 '+y(e/2)+'L'+x(sut/2)+' 165" stroke="#116b68" stroke-width="2" stroke-dasharray="5 3"/><circle cx="'+x(sm)+'" cy="'+y(sa)+'" r="5" fill="#ad3535"/><g font-size="12" fill="#172b40"><text x="320" y="194" text-anchor="middle">Mean stress (MPa)</text><text x="8" y="12">Alternating (MPa)</text><text x="60" y="'+(y(e)-5)+'">'+f(e,1)+'</text><text x="'+x(sut)+'" y="180" text-anchor="end">'+f(sut,0)+'</text></g>';return}if(!r.plot){svg.style.display='none';return}const max=Math.max(...r.plot.map(p=>p.value),1e-12);svg.innerHTML=r.plot.map((p,i)=>'<text x="8" y="'+(35+i*48)+'" font-size="12" fill="#172b40">'+p.name+'</text><rect x="140" y="'+(18+i*48)+'" width="'+(380*p.value/max)+'" height="24" fill="'+(i===r.plot.length-1?'#64748b':'#116b68')+'"/><text x="530" y="'+(35+i*48)+'" font-size="12" fill="#172b40">'+f(p.value,4)+'</text>').join('');}
+document.querySelectorAll('.p14calc').forEach(box=>{const ins=[...box.querySelectorAll('input')],outs=[...box.querySelectorAll('[data-out]')],err=box.querySelector('[data-error]'),svg=box.querySelector('[data-plot]');function update(){try{if(ins.some(i=>i.value===''||!Number.isFinite(Number(i.value))||Number(i.value)<Number(i.min)||Number(i.value)>Number(i.max)))throw Error('Enter values within input bounds.');const v=Object.fromEntries(ins.map(i=>[i.dataset.key,Number(i.value)])),r=models[box.dataset.model](v);err.textContent='';outs.forEach(o=>o.textContent=r[o.dataset.out]);plot(svg,r)}catch(e){err.textContent=e.message;outs.forEach(o=>o.textContent='—');svg.innerHTML=''}}ins.forEach(i=>i.addEventListener('input',update));box.querySelector('[data-reset]').addEventListener('click',()=>{ins.forEach(i=>i.value=i.defaultValue);update()});update()})})();</script>
+    <section id="combined-load-77f">
+
+    <h2>Combined-load finite element assessment</h2>
+
+    <p><strong>Status:</strong>
+    Numerically verified, provisional engineering
+    assessment. Manufacturing release not approved.</p>
+
+    <h3>Model definition</h3>
+
+    <p>The drive shaft was assessed using the M02
+    quadratic tetrahedral mesh, comprising 219,445
+    nodes and 149,755 C3D10 elements.
+    The material model was linear elastic C45 steel,
+    with an elastic modulus of 210 GPa and Poisson
+    ratio of 0.3. A yield strength of 305 MPa was
+    assumed for preliminary screening.</p>
+
+    <p>The shaft was subjected to radial loading,
+    axial loading and balanced driving and resisting
+    torques. Bearing A represents the locating
+    bearing and Bearing B represents the floating
+    bearing.</p>
+
+    <h3>Bearing support sensitivity</h3>
+
+    <p>The initial S03 formulation restrained axial
+    displacement individually at all locating-bearing
+    support nodes. This introduced substantial
+    opposing axial reactions and additional bending
+    restraint.</p>
+
+    <p>S04 replaces these individual axial restraints
+    with one weighted mean axial displacement equation.
+    The positive weighting coefficients have zero
+    weighted transverse-coordinate moments.
+    The original radial restraints, material, mesh
+    and applied loads are unchanged.</p>
+
+    <p>The weighted axial displacement equation
+    restrains the mean axial movement of the locating
+    bearing journal without directly imposing a
+    transverse bending reaction couple through the
+    axial constraints.</p>
+
+    <p>S04 is selected as the preferred provisional
+    support idealization because it improves reaction
+    distribution and analytical correlation while
+    preserving numerical equilibrium.</p>
+    <div style='overflow-x:auto;'><table><thead><tr><th>Engineering metric</th><th>S03</th><th>S04</th></tr></thead><tbody><tr><td>Maximum displacement (mm)</td><td>0.045147</td><td>0.056752</td></tr><tr><td>Central mean vertical displacement (mm)</td><td>-0.041345</td><td>-0.053478</td></tr><tr><td>Central axial stress (MPa)</td><td>29.521700</td><td>34.118800</td></tr><tr><td>Central von Mises stress (MPa)</td><td>28.032870</td><td>32.579662</td></tr><tr><td>Global peak von Mises stress (MPa)</td><td>152.284048</td><td>91.154964</td></tr><tr><td>Floating journal peak stress (MPa)</td><td>72.789101</td><td>89.633498</td></tr><tr><td>Radial reaction imbalance (N)</td><td>577.158548</td><td>1.759000</td></tr><tr><td>Absolute axial reaction sum A (N)</td><td>10561.466880</td><td>300.000000</td></tr><tr><td>Analytical difference (%)</td><td>-16.939152</td><td>-3.467097</td></tr><tr><td>Solver execution time (s)</td><td>265.920000</td><td>218.330000</td></tr><tr><td>Provisional global yield safety factor</td><td>2.003</td><td>3.346</td></tr><tr><td>Bearing A bending reaction My (Nm)</td><td>-97.038</td><td>-13.306</td></tr><tr><td>Bearing B bending reaction My (Nm)</td><td>10.464</td><td>13.042</td></tr></tbody></table></div>
+    <p>The S04 formulation eliminates the substantial
+    opposing axial reactions observed in S03.
+    The net radial reaction imbalance reduces from
+    approximately 577.159 N to 1.759 N.</p>
+
+    <p>The central numerical von Mises stress differs
+    from the analytical CS05 reference by approximately
+    3.47 percent, compared with 16.94 percent for S03.
+    The analytical and numerical extraction methods
+    are not strictly identical.</p>
+
+    <h3>Combined operating load cases</h3>
+
+    <p>LC01 was solved directly. LC02 and LC03 were
+    evaluated using proportional linear scaling,
+    assuming unchanged boundary conditions,
+    linear elasticity, proportional simultaneous loads
+    and no contact-status changes.</p>
+    <div style='overflow-x:auto;'><table><thead><tr><th>Case</th><th>Radial force (N)</th><th>Axial force (N)</th><th>Torque (Nm)</th><th>Displacement (mm)</th><th>Peak VM (MPa)</th><th>Central VM (MPa)</th><th>Yield safety factor</th><th>Method</th></tr></thead><tbody><tr><td>LC01</td><td>4000</td><td>300</td><td>14.006</td><td>0.056752</td><td>91.155</td><td>32.580</td><td>3.346</td><td>Direct Fem</td></tr><tr><td>LC02</td><td>6000</td><td>450</td><td>21.009</td><td>0.085128</td><td>136.732</td><td>48.869</td><td>2.231</td><td>Proportional Linear Scaling</td></tr><tr><td>LC03</td><td>8000</td><td>600</td><td>28.012</td><td>0.113504</td><td>182.310</td><td>65.159</td><td>1.673</td><td>Proportional Linear Scaling</td></tr></tbody></table></div>
+    <h3>Bearing reaction transfer</h3>
+    <div style='overflow-x:auto;'><table><thead><tr><th>Case</th><th>A axial X (N)</th><th>A transverse Y (N)</th><th>A radial Z (N)</th><th>B axial X (N)</th><th>B transverse Y (N)</th><th>B radial Z (N)</th></tr></thead><tbody><tr><td>LC01</td><td>-300.000</td><td>0.249</td><td>2000.880</td><td>0.000</td><td>-0.249</td><td>1999.121</td></tr><tr><td>LC02</td><td>-450.000</td><td>0.373</td><td>3001.319</td><td>0.000</td><td>-0.373</td><td>2998.681</td></tr><tr><td>LC03</td><td>-600.000</td><td>0.497</td><td>4001.759</td><td>0.000</td><td>-0.498</td><td>3998.241</td></tr></tbody></table></div>
+    <p>The locating bearing carries the applied axial
+    load while the floating bearing remains axially
+    unrestrained in the numerical formulation.</p>
+
+    <h3>Numerical verification</h3>
+
+    <p>All 219,445 physical mesh nodes were mapped
+    successfully to the numerical result datasets.
+    Force and moment equilibrium were verified using
+    the DAT reaction output and independently
+    cross-checked against the FRD nodal forces.</p>
+
+    <p>The weighted axial displacement equation and
+    its corresponding nodal reaction distribution
+    were also verified.</p>
+    <div style='overflow-x:auto;'><table><thead><tr><th>Verification</th><th>Residual</th><th>Status</th></tr></thead><tbody><tr><td>DAT force residual (N)</td><td>0.000111226</td><td>PASS</td></tr><tr><td>DAT moment residual (N mm)</td><td>0.027527441</td><td>PASS</td></tr><tr><td>FRD force residual (N)</td><td>0.001208422</td><td>PASS</td></tr><tr><td>FRD moment residual (N mm)</td><td>0.175984725</td><td>PASS</td></tr><tr><td>Maximum DAT-FRD difference (N)</td><td>0.000500000</td><td>PASS</td></tr><tr><td>Weighted axial displacement (mm)</td><td>-7.9859e-11</td><td>PASS</td></tr><tr><td>Axial reaction distribution error (%)</td><td>3.9134e-06</td><td>PASS</td></tr></tbody></table></div>
+    <h3>Engineering interpretation and limitations</h3>
+
+    <p>The three proportional load cases remain below
+    the assumed material yield strength in the S04
+    model. The lowest provisional global yield safety
+    factor is approximately 1.673 for LC03.</p>
+
+    <p>This does not constitute final design approval.
+    The required design safety factor, certified
+    material properties, permissible displacement,
+    fatigue life and physical bearing contact
+    behaviour remain unresolved.</p>
+
+    <p>The finite-width radial support idealization
+    retains local bending restraint. Peak stresses
+    near bearing support regions remain sensitive
+    to the numerical formulation and mesh density.</p>
+
+    <p>The original M03 radial-load S03 study has satisfied the three-level central-region convergence criteria. Global peak stress convergence has not been demonstrated. S04 combined-load convergence remains unresolved.</p>
+
+    <p>The M01 and M02 radial-load results remain
+    preserved as independent reference evidence.
+    The S03 combined-load results remain preserved
+    as the support-sensitivity comparison case.</p>
+
+    <p>LC02 and LC03 are proportional linear
+    predictions, not independently executed
+    numerical simulations.</p>
+
+    <p><strong>Manufacturing release:</strong>
+    NOT APPROVED.</p>
+
+    <p><strong>Evidence:</strong>
+    Engineering checkpoint Batch 77E and validated
+    S03/S04 numerical comparison, Batch 77D-R4.</p>
+
+    </section>
+    
+<section id="fem-m03-convergence-closure">
+
+<div class="tag">CAD-001 · LC01/S03 · 01 DEC 2026</div>
+
+<h2>Radial-load FEM — three-level convergence assessment</h2>
+
+<p><strong>Engineering disposition:</strong>
+Central convergence accepted with limitations.</p>
+
+<p>This assessment covers LC01 radial-only loading,
+4,000 N, with support configuration S03. It is
+independent of the S04 combined-load assessment.</p>
+
+<h3>Validated numerical solver</h3>
+
+<div class="grid">
+
+<div class="metric">
+<strong>17.60 s</strong>
+M01 PARDISO benchmark
+</div>
+
+<div class="metric">
+<strong>6.83×</strong>
+Windows baseline speedup
+</div>
+
+<div class="metric">
+<strong>200.65 s</strong>
+M03 execution time
+</div>
+
+<div class="metric">
+<strong>8 threads</strong>
+PARDISO factorization
+</div>
+
+</div>
+
+<p>CalculiX 2.24 i8, Intel oneMKL 2026.2.1,
+ILP64, symmetric PARDISO direct solver.
+Numerical equivalence against the M01 reference
+was verified before M03 execution.</p>
+
+<p>Only the equation solver selection was changed.
+The original M03 mesh, material, loading and
+boundary conditions were preserved.</p>
+
+<h3>Mesh refinement</h3>
+
+<div class="scroll"><table>
+<thead><tr>
+<th>Mesh</th><th>Nodes</th><th>C3D10 elements</th>
+<th>Global peak VM (MPa)</th>
+</tr></thead>
+<tbody><tr><td>M01</td><td>106,199</td><td>70,695</td><td>77.936735</td></tr><tr><td>M02</td><td>219,445</td><td>149,755</td><td>89.633688</td></tr><tr><td>M03</td><td>414,753</td><td>288,464</td><td>108.894455</td></tr></tbody>
+</table></div>
+
+<h3>Representative central quantities</h3>
+
+<div class="scroll"><table>
+<thead><tr>
+<th>Metric</th><th>M01</th><th>M02</th><th>M03</th>
+<th>Final change</th><th>Limit</th><th>Status</th>
+</tr></thead>
+<tbody><tr><td>Central vertical displacement (mm)</td><td>-0.053596</td><td>-0.053517</td><td>-0.053182</td><td>0.626%</td><td>2.0%</td><td>PASS</td></tr><tr><td>Central axial stress (MPa)</td><td>34.076800</td><td>33.985400</td><td>33.722200</td><td>0.774%</td><td>5.0%</td><td>PASS</td></tr><tr><td>Central von Mises stress (MPa)</td><td>32.260091</td><td>32.466234</td><td>32.200038</td><td>0.820%</td><td>5.0%</td><td>PASS</td></tr></tbody>
+</table></div>
+
+<figure>
+<svg viewBox="0 0 640 230" role="img" aria-label="Convergence tolerance utilization">
+    <text x="20" y="30" font-size="15"
+      fill="#172b40">Central vertical displacement (mm)</text>
+    <rect x="20" y="40" width="400"
+      height="19" rx="4" fill="#e1e8ed"/>
+    <rect x="20" y="40" width="125.125"
+      height="19" rx="4" fill="#116b68"/>
+    <text x="435" y="54" font-size="14"
+      fill="#172b40">0.626% / 2.0%</text>
+    
+    <text x="20" y="100" font-size="15"
+      fill="#172b40">Central axial stress (MPa)</text>
+    <rect x="20" y="110" width="400"
+      height="19" rx="4" fill="#e1e8ed"/>
+    <rect x="20" y="110" width="61.956"
+      height="19" rx="4" fill="#116b68"/>
+    <text x="435" y="124" font-size="14"
+      fill="#172b40">0.774% / 5.0%</text>
+    
+    <text x="20" y="170" font-size="15"
+      fill="#172b40">Central von Mises stress (MPa)</text>
+    <rect x="20" y="180" width="400"
+      height="19" rx="4" fill="#e1e8ed"/>
+    <rect x="20" y="180" width="65.593"
+      height="19" rx="4" fill="#116b68"/>
+    <text x="435" y="194" font-size="14"
+      fill="#172b40">0.820% / 5.0%</text>
+    </svg>
+<figcaption>
+Absolute M02-to-M03 change relative to the
+established acceptance threshold.
+</figcaption>
+</figure>
+
+<h3>Global peak stress sensitivity</h3>
+
+<figure>
+<svg viewBox="0 0 640 320" role="img" aria-label="Central and global stress comparison"><path d="M75 246.0H560" stroke="#d8e1e8"/><text x="65" y="250.0" text-anchor="end" font-size="12" fill="#536477">0</text><path d="M75 201.0H560" stroke="#d8e1e8"/><text x="65" y="205.0" text-anchor="end" font-size="12" fill="#536477">25</text><path d="M75 156.0H560" stroke="#d8e1e8"/><text x="65" y="160.0" text-anchor="end" font-size="12" fill="#536477">50</text><path d="M75 111.0H560" stroke="#d8e1e8"/><text x="65" y="115.0" text-anchor="end" font-size="12" fill="#536477">75</text><path d="M75 66.0H560" stroke="#d8e1e8"/><text x="65" y="70.0" text-anchor="end" font-size="12" fill="#536477">100</text><path d="M75 21.0H560" stroke="#d8e1e8"/><text x="65" y="25.0" text-anchor="end" font-size="12" fill="#536477">125</text><polyline points="110,105.714 315,84.659 520,49.990" stroke="#b45309" stroke-width="3" fill="none"/><circle cx="110" cy="105.714" r="4" fill="#b45309"/><circle cx="315" cy="84.659" r="4" fill="#b45309"/><circle cx="520" cy="49.990" r="4" fill="#b45309"/><polyline points="110,187.932 315,187.561 520,188.040" stroke="#116b68" stroke-width="3" fill="none"/><circle cx="110" cy="187.932" r="4" fill="#116b68"/><circle cx="315" cy="187.561" r="4" fill="#116b68"/><circle cx="520" cy="188.040" r="4" fill="#116b68"/><text x="110" y="267" text-anchor="middle" font-size="14">M01</text><text x="315" y="267" text-anchor="middle" font-size="14">M02</text><text x="520" y="267" text-anchor="middle" font-size="14">M03</text><text x="15" y="15" font-size="12">MPa</text><rect x="85" y="288" width="18" height="4" fill="#b45309"/><text x="110" y="296" font-size="13">Global maximum</text><rect x="320" y="288" width="18" height="4" fill="#116b68"/><text x="345" y="296" font-size="13">Central region</text></svg>
+<figcaption>
+Representative central stress remains stable,
+while global maximum stress increases with refinement.
+</figcaption>
+</figure>
+
+<p>The global maximum von Mises stress increases by
+21.488%
+during final refinement. Global peak stress convergence
+has not been demonstrated.</p>
+
+<p>The M03 maximum occurs at
+X = 148.662504 mm,
+approximately 0.712460 mm
+from the nearest support node.</p>
+
+<h3>M03 numerical verification</h3>
+
+<div class="scroll"><table>
+<thead><tr><th>Quantity</th><th>Result</th></tr></thead>
+<tbody>
+
+<tr><td>Physical mesh nodes</td><td>414,753</td></tr>
+<tr><td>Reaction nodes</td><td>1,431</td></tr>
+
+<tr><td>Maximum displacement</td>
+<td>0.054061506 mm</td></tr>
+
+<tr><td>Global maximum von Mises</td>
+<td>108.894455 MPa</td></tr>
+
+<tr><td>Bearing A radial reaction</td>
+<td>2001.259212 N</td></tr>
+
+<tr><td>Bearing B radial reaction</td>
+<td>1998.740883 N</td></tr>
+
+<tr><td>Force residual</td>
+<td>0.000104584 N — PASS</td></tr>
+
+<tr><td>Moment residual</td>
+<td>0.023075380 N mm — PASS</td></tr>
+
+<tr><td>DAT/FRD reaction difference</td>
+<td>0.000104062% — PASS</td></tr>
+
+</tbody></table></div>
+
+<p>All five nodal datasets passed physical node
+coverage checks. DAT and FRD force results were
+independently cross-checked.</p>
+
+<h3>Extraction definition and limitations</h3>
+
+<p>Central-section nodes satisfy |X| &lt; 0.01 mm.
+The central-surface subset additionally satisfies
+sqrt(Y² + Z²) &gt; 22 mm.</p>
+
+<p>Central displacement is the unweighted mean signed
+UZ. Central axial stress is the maximum absolute SXX
+on the selected central surface.</p>
+
+<p>Central section and surface von Mises maxima agree
+for M01 and M03. M02 values were retained from the
+validated reference without independent re-extraction.</p>
+
+<p>All three final central refinement differences
+are below 1%. This demonstrates practical stability
+under the selected criteria, not a formal
+discretization-error estimate.</p>
+
+<p>The global peak remains mesh dependent. Neither
+a mathematical singularity nor physical bearing
+contact stress has been independently established.</p>
+
+<p>No M04 refinement is required for the current
+portfolio scope. Radial-only S03 convergence does not
+establish S04 combined-load convergence.</p>
+
+<p>Final fatigue acceptance, physical bearing contact
+and manufacturing approval remain outstanding.</p>
+
+<h3>Engineering evidence</h3>
+
+<p>
+<a aria-disabled="true" title="Internal engineering evidence — not included in portfolio edition">
+PARDISO qualification</a> ·
+<a aria-disabled="true" title="Internal engineering evidence — not included in portfolio edition">
+M03 numerical validation</a> ·
+<a aria-disabled="true" title="Internal engineering evidence — not included in portfolio edition">
+Central convergence</a> ·
+<a aria-disabled="true" title="Internal engineering evidence — not included in portfolio edition">
+Engineering closure</a>
+</p>
+
+<p><strong>Manufacturing release:</strong>
+NOT APPROVED.</p>
+
+</section>
+
+</body></html>

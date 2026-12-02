@@ -1,0 +1,593 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CAD-001 | Housing design</title><style>
+:root{color-scheme:light;--ink:#172b40;--muted:#536477;--line:#d8e1e8;--accent:#116b68}*{box-sizing:border-box}body{margin:0;background:#edf2f5;color:var(--ink);font:16px/1.6 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:32px 22px 60px}header,section{background:white;border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:18px}h1,h2,h3{line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem}.tag{font-weight:700;color:var(--accent);letter-spacing:.08em;font-size:.8rem}.muted,small{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{padding:9px;text-align:left;border-bottom:1px solid var(--line)}th{background:#edf4f5}.scroll{overflow:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}label{display:block;font-size:.88rem;font-weight:600}input,button{width:100%;font:inherit;padding:8px;border:1px solid #a7b7c6;border-radius:6px}button{background:#116b68;color:white;cursor:pointer;margin-top:14px}.metric{background:#f0f5f6;padding:14px;border-radius:8px}.metric strong{display:block;font-size:1.35rem}.formula{background:#f0f5f6;padding:12px;font-family:monospace;overflow:auto}a{color:#116b68}svg{width:100%;height:auto;display:block}figure{margin:16px 0}figcaption{font-size:.88rem;color:var(--muted)}.warn{color:#9c3c12}.ok{color:#116b68}@media print{body{background:white}main{padding:0}section,header{break-inside:avoid}button{display:none}}
+</style></head><body><aside style="padding:16px;margin:20px auto;border:1px solid #ccdce2;border-radius:8px;background:#f4f8fa;color:#142c3c;max-width:1100px"><strong>Portfolio edition — preliminary design.</strong> Engineering calculations and results are retained. Internal repository and historical evidence links are disabled in this public-facing copy. Not approved for manufacture. <a href="../index.html">Return to CAD-001 case study</a>.</aside><main>
+<header><div class="tag">CAD-001 · V2.3 · HOUSING ENGINEERING · 28 NOV 2026</div><h1>Flanged bearing housing — design calculations</h1><p>Industrial conveyor shaft support. Geometry history V2.12 and Phase 13.01–13.09. <a href="#aac">Current AAC revision record</a> · <a href="#aac-exports">Final PDF/STEP validation</a>. <strong>Preliminary engineering checkpoint; not manufacturing release.</strong></p><p>Historical AAB CAD checkpoint: <a aria-disabled="true" title="Internal engineering evidence — not included in portfolio edition">382d89b</a>. Native file: <a aria-disabled="true" title="Internal engineering evidence — not included in portfolio edition">CAD-001_Bearing_Housing_V2.FCStd</a>. Companion reports: <a href="Bearing_Selection_V2.html">bearing</a> · <a href="Shaft_Design_V2.html">shaft</a>.</p></header>
+<section><h2>01 / Design basis and decisions</h2><p>The original 6205 bearing envelope was replaced by the preliminary 6405 (25 × 80 × 21 mm) envelope following basic fatigue-life screening. Approved nominal bearing reaction: 2 kN radial, 300 N axial at the locating support, 1,500 rpm, 20,000 h basic life. C45 steel is a preliminary housing material. Density assumption: 7,850 kg/m³. The existing flange and Part Design feature history were retained and resized rather than rebuilt. The seal carrier, shaft shoulders, mounting and floating bearing arrangement remain undecided.</p><p>Nominal geometric choices are not proof of strength, load capacity or tolerance suitability. In particular, the modelled Ø83.5 × 2.65 mm groove and 6 mm edge margin are provisional DIN 472-type design inputs from earlier project discussion; exact ring supplier dimensions, groove tolerances and capacity have not been independently verified here. Confirm bearing abutment diameter and corner radius; an overly small shoulder bore could contact the inner ring, cage or seals. The 0.20 mm clearance is a geometric gap, not actual endplay.</p></section>
+<section><h2>02 / FreeCAD parameter register</h2><p>26 spreadsheet aliases, B2–B27. All lengths are in mm. Derived values reflect the saved CAD checkpoint.</p><div class="scroll"><table><thead><tr><th>Cell</th><th>Alias</th><th>V1</th><th>V2</th><th>Reason or formula</th></tr></thead><tbody><tr><td>B2</td><td>FlangeSize</td><td>100</td><td>140</td><td>Enlarged mounting envelope; room for Ø110 boss, bolts and locating pins.</td></tr><tr><td>B3</td><td>FlangeThickness</td><td>12</td><td>15</td><td>Preliminary mounting stiffness and dowel engagement; strength not verified.</td></tr><tr><td>B4</td><td>OverallHeight</td><td>35</td><td>55</td><td>Axial envelope for bearing and retaining features.</td></tr><tr><td>B5</td><td>BossDiameter</td><td>72</td><td>110</td><td>15 mm nominal radial wall at Ø80 seat.</td></tr><tr><td>B6</td><td>BearingDiameter</td><td>52</td><td>80</td><td>Preliminary 6405 bearing outside diameter.</td></tr><tr><td>B7</td><td>BearingWidth</td><td>15</td><td>21</td><td>Preliminary 6405 bearing width.</td></tr><tr><td>B8</td><td>ShaftDiameter</td><td>25</td><td>25</td><td>Bearing bore interface; shaft strength pending.</td></tr><tr><td>B9</td><td>ClearanceBore</td><td>32</td><td>40</td><td>7.5 mm radial clearance relative to nominal 25 mm shaft; actual shoulder and seal compatibility pending.</td></tr><tr><td>B10</td><td>BoltSpacing</td><td>76</td><td>110</td><td>Square mounting pattern; bolt load and edge distances pending.</td></tr><tr><td>B11</td><td>BoltHole</td><td>11</td><td>11</td><td>Retained nominal clearance hole; fastener selection pending.</td></tr><tr><td>B12</td><td>CornerRadius</td><td>5</td><td>8</td><td>Rounded external flange corners; drawing reference must be repaired.</td></tr><tr><td>B13</td><td>BossChamfer</td><td>1</td><td>1</td><td>Retained nominal edge break.</td></tr><tr><td>B14</td><td>HoleChamfer</td><td>0.5</td><td>0.5</td><td>Retained mounting hole edge break.</td></tr><tr><td>B15</td><td>BearingAxialClearance</td><td>—</td><td>0.2</td><td>Nominal clearance from bearing upper face to groove lower edge; not verified assembly endplay.</td></tr><tr><td>B16</td><td>GrooveDiameter</td><td>—</td><td>83.5</td><td>Nominal modelled retaining groove diameter; supplier confirmation required.</td></tr><tr><td>B17</td><td>GrooveWidth</td><td>—</td><td>2.65</td><td>Nominal modelled groove width; supplier confirmation required.</td></tr><tr><td>B18</td><td>GrooveEdgeMargin</td><td>—</td><td>6</td><td>Nominal axial material above groove; strength and supplier margin pending.</td></tr><tr><td>B19</td><td>BearingPocketDepth</td><td>—</td><td>29.85</td><td>B7+B15+B17+B18</td></tr><tr><td>B20</td><td>GrooveUpperZ</td><td>—</td><td>49</td><td>B4−B18</td></tr><tr><td>B21</td><td>GrooveLowerZ</td><td>—</td><td>46.35</td><td>B20−B17</td></tr><tr><td>B22</td><td>DowelDiameter</td><td>—</td><td>6</td><td>Provisional precision locating holes; fit and pin type pending.</td></tr><tr><td>B23</td><td>DowelEdgeOffset</td><td>—</td><td>8</td><td>Hole centre setback from flange side.</td></tr><tr><td>B24</td><td>DowelSpacing</td><td>—</td><td>124</td><td>B2−2×B23</td></tr><tr><td>B25</td><td>DowelHoleDepth</td><td>—</td><td>15</td><td>B3</td></tr><tr><td>B26</td><td>DowelEdgeLigament</td><td>—</td><td>5</td><td>B23−B22/2</td></tr><tr><td>B27</td><td>DowelBossClearance</td><td>—</td><td>4</td><td>B24/2−B5/2−B22/2</td></tr></tbody></table></div></section>
+<section><h2>03 / Geometry and theoretical volume checks</h2><div class="formula">Seat wall = (BossDiameter − BearingDiameter)/2 = 15 mm<br>Groove wall = (BossDiameter − GrooveDiameter)/2 = 13.25 mm<br>Bolt side ligament = (FlangeSize − BoltSpacing − BoltHole)/2 = 9.5 mm<br>Pocket depth = 21 + 0.20 + 2.65 + 6 = 29.85 mm<br>Shoulder Z = 55 − 29.85 = 25.15 mm<br>Groove edges Z = 46.35 and 49.00 mm<br>Nominal bearing upper face Z = 46.15 mm<br>Groove volume = π/4 × (83.5² − 80²) × 2.65 = 1,191.026862 mm³<br>Dowel volume = 2 × π/4 × 6² × 15 = 848.230016 mm³<br>Dowel centres = (−62,0), (+62,0) mm<br>Dowel side ligament = 8 − 3 = 5 mm<br>Dowel boss clearance = 62 − 55 − 3 = 4 mm</div>
+<p>Groove sketch is fully constrained, with 0.5 mm radial modelling overlap into the bore; this does not change the cut volume. The 360° Groove and two-hole Pocket are parametric. Dowel sketch is fully constrained on the XY plane at Z = flange thickness. A round/diamond locating pair is a candidate strategy for avoiding overconstraint; final fits and load path are pending.</p></section>
+<section><h2>04 / Interactive geometry calculator</h2><p class="muted">Change nominal design inputs to explore geometric sensitivity. This is not a CAD solver; it does not modify FreeCAD, certify geometry or calculate full solid volume for changed inputs. Reset returns to the saved checkpoint.</p><div class="grid"><label>FlangeSize (mm)<input id="b2" type="number" min="0" step="any" value="140"></label><label>FlangeThickness (mm)<input id="b3" type="number" min="0" step="any" value="15"></label><label>OverallHeight (mm)<input id="b4" type="number" min="0" step="any" value="55"></label><label>BossDiameter (mm)<input id="b5" type="number" min="0" step="any" value="110"></label><label>BearingDiameter (mm)<input id="b6" type="number" min="0" step="any" value="80"></label><label>BearingWidth (mm)<input id="b7" type="number" min="0" step="any" value="21"></label><label>ShaftDiameter (mm)<input id="b8" type="number" min="0" step="any" value="25"></label><label>ClearanceBore (mm)<input id="b9" type="number" min="0" step="any" value="40"></label><label>BoltSpacing (mm)<input id="b10" type="number" min="0" step="any" value="110"></label><label>BoltHole (mm)<input id="b11" type="number" min="0" step="any" value="11"></label><label>CornerRadius (mm)<input id="b12" type="number" min="0" step="any" value="8"></label><label>BossChamfer (mm)<input id="b13" type="number" min="0" step="any" value="1"></label><label>HoleChamfer (mm)<input id="b14" type="number" min="0" step="any" value="0.5"></label><label>BearingAxialClearance (mm)<input id="b15" type="number" min="0" step="any" value="0.2"></label><label>GrooveDiameter (mm)<input id="b16" type="number" min="0" step="any" value="83.5"></label><label>GrooveWidth (mm)<input id="b17" type="number" min="0" step="any" value="2.65"></label><label>GrooveEdgeMargin (mm)<input id="b18" type="number" min="0" step="any" value="6"></label><label>DowelDiameter (mm)<input id="b22" type="number" min="0" step="any" value="6"></label><label>DowelEdgeOffset (mm)<input id="b23" type="number" min="0" step="any" value="8"></label><label>Density (kg/m³)<input id="density" type="number" min="1" value="7850"></label></div><button id="reset">Reset to CAD checkpoint</button><p id="warning" role="status"></p><div id="metrics" class="grid" aria-live="polite"></div><figure><svg id="plan" viewBox="0 0 620 480" role="img" aria-label="Housing plan view"></svg><figcaption>Nominal plan view; dashed orange circle is retaining groove, teal holes are dowels. Not a production drawing.</figcaption></figure><figure><svg id="section" viewBox="0 0 620 320" role="img" aria-label="Housing axial section"></svg><figcaption>Central schematic section with bearing envelope and groove. Does not depict final shaft, ring, seal or bearing internal geometry.</figcaption></figure><noscript>Enable JavaScript for interactive calculations; baseline results remain available above.</noscript></section>
+<section><h2>05 / CAD verification record</h2><p>Values below are recorded from the user's FreeCAD console, not independently regenerated from the binary CAD file.</p><div class="scroll"><table><thead><tr><th>Stage</th><th>Volume (mm³)</th><th>Verification</th></tr></thead><tbody><tr><td>Original V1</td><td>160,672.194085</td><td>One valid solid</td></tr><tr><td>Resized envelope</td><td>519,007.222456</td><td>All 13 original Part Design features up-to-date</td></tr><tr><td>Extended pocket</td><td>485,643.508475</td><td>One valid solid</td></tr><tr><td>Internal groove</td><td>484,452.481612</td><td>Removed 1,191.026862 mm³; theoretical agreement</td></tr><tr><td>Two dowel holes</td><td>483,604.251596</td><td>Removed 848.230016 mm³; theoretical agreement</td></tr><tr><td>Saved checkpoint</td><td>483,604.251596</td><td>Valid; one solid; tip PKT04_Dowel_Holes; mass ≈ 3.796 kg</td></tr></tbody></table></div><p>Mass = CAD volume × 10⁻⁹ m³/mm³ × density. At 7,850 kg/m³ the recorded checkpoint gives 3.796293 kg. Valid geometry is not structural validation.</p></section>
+<section><h2>06 / Open engineering and drawing issues</h2><ul><li>TD-001: radius reference repaired and drawing checkpoint saved; engineering release remains pending.</li><li>Verify exact retaining ring and groove data, axial capacity, groove root radius, tolerance stack and access for installation/removal.</li><li>Verify bearing shoulder abutment, fit, fillet clearance and bearing installation path; revise Ø40 bore if necessary.</li><li>Complete shaft static, fatigue and deflection checks; confirm seal running diameter and decide removable seal carrier.</li><li>Check housing stiffness and stress, bolt preload and mounting loads, dowel pin fits/edge strength, thermal accommodation and lubrication.</li><li>Recompute final geometry and revise manufacturing drawings with applicable tolerances and GD&T. No MBD dependency.</li></ul><p>Traceability: project-approved design brief and recorded FreeCAD outputs; see companion reports for bearing and shaft calculations. No new external catalogue verification was performed for this housing revision.</p></section>
+<section id="phase13"><div class="tag">28 NOV 2026 · ENGINEERING VALIDATION · REVISION AAB</div><h2>Phase 13 — Engineering assessment</h2><p>CAD checkpoint 382d89bf31d60b948710adbcfeecf6895df24021; user-reported valid solid, 483604.251596 mm³, 24 locked dimensions, 11 TEDs, nine graphical FCFs and three datums. Section A–A transferred to flange profile view. This is a preliminary design proposal, not a manufacturing release. Earlier sections document historical modelling decisions; this addendum supersedes their open drawing issues.</p><nav><a href="#p01">01 Fit</a> · <a href="#p02">02 Thermal</a> · <a href="#p03">03 Seat GD&T</a> · <a href="#p04">04 Ring</a> · <a href="#p05">05 Mounting</a> · <a href="#p06">06 Stack</a> · <a href="#p07">07 GD&T</a></nav><p>Design basis: 6405 candidate, 25 × 80 × 21 mm; 2 kN radial per bearing, 300 N axial at A, 1500 rpm, 20,000 h target; C45 steel candidate; 300 mm preliminary span, 10–60°C scenario range. Values below are design inputs or screening estimates, not measured operating conditions.</p></section><section id="p01"><div class="tag">PHASE 13.01</div><h2>Bearing housing fit</h2><p>Stationary outer-ring load and rotating inner-ring load assumed. H7 is a candidate for A; B must slide axially. SKF seat guidance applies its fit classes with the envelope requirement [1]. Nominal Ø80 falls in the above 50 through 80 mm band.</p><div class="scroll"><table><thead><tr><th>Component</th><th>Limits (mm)</th></tr></thead><tbody><tr><td>Housing H7</td><td>80.000–80.030</td></tr><tr><td>Normal bearing OD (working assumption)</td><td>79.987–80.000</td></tr></tbody></table></div><p class="formula">C = D_h − D_b; limits 0 to 43 µm; radial interface gap = C/2, not bearing internal clearance.</p><figure><svg viewBox="0 0 600 200" role="img" aria-label="Fit tolerance zones" xmlns="http://www.w3.org/2000/svg" font-family="system-ui" font-size="13"><rect x="70" y="42" width="440" height="1" fill="#536477"/><path d="M250 20V170" stroke="#536477" stroke-dasharray="5 4"/><rect x="250" y="55" width="240" height="32" fill="#a6d6cf" stroke="#116b68"/><rect x="146" y="110" width="104" height="32" fill="#b8cde5" stroke="#4777aa"/><g fill="#172b40"><text x="250" y="16">Nominal</text><text x="330" y="76">H7: 0 to +30 µm</text><text x="90" y="102">Bearing: −13 to 0 µm</text></g></svg><figcaption>Fit tolerance zones. Schematic; not to scale.</figcaption></figure><div class="calculator" data-calc="fit"><div class="grid"><label>Housing deviation (µm)<input data-key="h" type="number" value="15" min="0" max="30" step="1"></label><label>Bearing OD deviation (µm)<input data-key="b" type="number" value="-6" min="-13" max="0" step="1"></label></div><button type="button" data-reset>Reset design case</button><div class="grid" aria-live="polite"><div class="metric">Diametral clearance<strong data-out="c">—</strong></div><div class="metric">Radial interface gap<strong data-out="r">—</strong></div></div><p data-error class="warn"></p></div><p>Verify final supplier tolerance class, actual load direction, creep and operating fit.</p></section><section id="p02"><div class="tag">PHASE 13.02</div><h2>Thermal expansion and operating fit</h2><p>Free expansion model at reference 20°C. Assumed coefficients: C45 11.5 × 10⁻⁶/K; bearing steel 12.5 × 10⁻⁶/K. These are sensitivity inputs pending material certificate verification.</p><p class="formula">D(T)=D₀[1+α(T−20)]; C(T)=D_h(T)−D_b(T). Approximate clearance change in µm: 0.92(T_h−20)−1.00(T_b−20).</p><div class="scroll"><table><thead><tr><th>Scenario</th><th>Housing / ring °C</th><th>Clearance for initial 21 µm</th></tr></thead><tbody><tr><td>Cold</td><td>20 / 20</td><td>21.0</td></tr><tr><td>Equal rise</td><td>40 / 40</td><td>19.4</td></tr><tr><td>Representative</td><td>35 / 45</td><td>9.8</td></tr><tr><td>Elevated</td><td>40 / 60</td><td>−0.6</td></tr><tr><td>Severe</td><td>30 / 60</td><td>−9.8</td></tr></tbody></table></div><div class="calculator" data-calc="thermal"><div class="grid"><label>Housing temperature °C<input data-key="h" type="number" value="35" min="10" max="60" step="1"></label><label>Outer-ring temperature °C<input data-key="b" type="number" value="45" min="10" max="60" step="1"></label><label>Housing deviation µm<input data-key="hd" type="number" value="15" min="0" max="30" step="1"></label><label>Bearing OD deviation µm<input data-key="bd" type="number" value="-6" min="-13" max="0" step="1"></label></div><button type="button" data-reset>Reset design case</button><div class="grid" aria-live="polite"><div class="metric">Operating clearance<strong data-out="c">—</strong></div><div class="metric">Worst minimum<strong data-out="lo">—</strong></div><div class="metric">Worst maximum<strong data-out="hi">—</strong></div><div class="metric">Zero-clearance ring temperature<strong data-out="critical">—</strong></div></div><p data-error class="warn"></p></div><p>Representative threshold 54.8°C at housing 35°C and initial 21 µm. Shaft free expansion for 300 mm and 40 K = 0.138 mm; relative frame expansion must be considered. Negative free clearance indicates possible interference, not contact pressure. No measured temperatures or elastic model available.</p></section><section id="p03"><div class="tag">PHASE 13.03</div><h2>Bearing seat GD&T and finish</h2><div class="scroll"><table><thead><tr><th>Feature</th><th>Current</th><th>Decision / rationale</th></tr></thead><tbody><tr><td>Seat</td><td>Ø80 H7</td><td>Candidate; review envelope</td></tr><tr><td>Cylindricity</td><td>0.006</td><td>Retain provisionally; controls form, demanding inspection</td></tr><tr><td>Axis perpendicularity</td><td>Ø0.020 A</td><td>Retain pending alignment budget</td></tr><tr><td>Shoulder</td><td>0.013 B perpendicularity</td><td>0.008 B total axial runout candidate; not equivalent control</td></tr><tr><td>Seat roughness</td><td>Ra 1.6 µm</td><td>Precision boring/grinding candidate</td></tr><tr><td>Shoulder roughness</td><td>General</td><td>Ra 1.6 µm candidate</td></tr><tr><td>Mounting face</td><td>0.050 flatness</td><td>Check clamped distortion</td></tr></tbody></table></div><p>ISO IT grades at Ø80: IT3 5, IT4 8, IT5 13, IT6 19, IT7 30 µm. SKF general guidance for normal bearings uses IT7 housing size, IT6/2 radial runout and IT6 axial runout [2]; earlier tighter 6 and 8 µm values are project choices, not universal supplier requirements. Confirm necessity and capability before tightening.</p><figure><svg viewBox="0 0 600 200" role="img" aria-label="Axis perpendicularity and angular sensitivity" xmlns="http://www.w3.org/2000/svg" font-family="system-ui" font-size="13"><rect x="65" y="158" width="470" height="20" fill="#dfe8ee" stroke="#536477"/><rect x="278" y="25" width="44" height="133" fill="#a6d6cf" stroke="#116b68" stroke-dasharray="4 3"/><path d="M300 10V158" stroke="#536477" stroke-dasharray="5 4"/><path d="M280 158L320 25" stroke="#4777aa" stroke-width="3"/><text x="330" y="30">Cylindrical orientation zone</text><text x="330" y="145">Datum A</text></svg><figcaption>Axis perpendicularity and angular sensitivity. Schematic; not to scale.</figcaption></figure><div class="calculator" data-calc="angle"><div class="grid"><label>Diameter zone (µm)<input data-key="t" type="number" value="20" min="1" max="100" step="1"></label><label>Effective evaluated length mm<input data-key="l" type="number" value="21" min="1" max="100" step="1"></label><label>Illustrative projection length mm<input data-key="span" type="number" value="300" min="1" max="1000" step="1"></label></div><button type="button" data-reset>Reset design case</button><div class="grid" aria-live="polite"><div class="metric">Tilt estimate<strong data-out="a">—</strong></div><div class="metric">Arcminutes<strong data-out="arc">—</strong></div><div class="metric">Projected offset<strong data-out="off">—</strong></div></div><p data-error class="warn"></p></div><p>At 21 mm and 20 µm: 0.0546° or 3.27 arcmin; actual control length and bearing misalignment budget must be determined. Precision finish same setup where feasible; bore gauge for size, dedicated form instrument for cylindricity, CMM for orientation, profilometer for Ra. A bore gauge alone cannot prove cylindricity.</p></section><section id="p04"><div class="tag">PHASE 13.04</div><h2>Retaining ring and groove</h2><p>Beneri DIN 472 size 80 catalogue [3] confirms nominal groove and ring data. Ring thickness 2.50 −0.07/0 mm, groove Ø83.5 +0.35/0 mm, width 2.65 mm, minimum edge margin 5.3 mm, free diameter 85.5 mm. Width upper tolerance and groove root radius still require supplier confirmation.</p><figure><svg viewBox="0 0 600 200" role="img" aria-label="Retaining-ring load path" xmlns="http://www.w3.org/2000/svg" font-family="system-ui" font-size="13"><path d="M40 30H220V60H205V85H220V160H40Z M560 30H380V60H395V85H380V160H560Z" fill="#dfe8ee" stroke="#536477"/><path d="M205 60H240V84H205Z M360 60H395V84H360Z" fill="#a6d6cf" stroke="#116b68"/><rect x="220" y="91" width="160" height="69" fill="#b8cde5" stroke="#4777aa"/><path d="M300 15V185" stroke="#536477" stroke-dasharray="5 4"/><text x="50" y="22">6 mm margin</text><text x="400" y="72">Ring / groove</text><text x="255" y="130">Outer ring</text></svg><figcaption>Retaining-ring load path. Schematic; not to scale.</figcaption></figure><div class="calculator" data-calc="ring"><div class="grid"><label>Boss diameter mm<input data-key="boss" type="number" value="110" min="90" max="140" step="0.1"></label><label>Groove diameter mm<input data-key="d" type="number" value="83.5" min="82" max="85" step="0.05"></label><label>Groove width mm<input data-key="w" type="number" value="2.65" min="2.3" max="3.2" step="0.05"></label><label>Edge margin mm<input data-key="n" type="number" value="6" min="3" max="10" step="0.1"></label><label>Axial load N<input data-key="load" type="number" value="300" min="1" max="10000" step="1"></label><label>Load factor<input data-key="factor" type="number" value="3" min="1" max="5" step="0.1"></label></div><button type="button" data-reset>Reset design case</button><div class="grid" aria-live="polite"><div class="metric">Groove depth<strong data-out="depth">—</strong></div><div class="metric">Remaining wall<strong data-out="wall">—</strong></div><div class="metric">Removed volume<strong data-out="vol">—</strong></div><div class="metric">Margin above catalogue minimum<strong data-out="margin">—</strong></div><div class="metric">Factored load<strong data-out="force">—</strong></div><div class="metric">Reference capacity ratio<strong data-out="ratio">—</strong></div></div><p data-error class="warn"></p></div><p>Nominal cut 1191.026862 mm³ agrees with recorded CAD. Catalogue groove/ring capacities 74.6/120.9 kN; 900 N factored load gives 82.89 ratio to lower reference capacity. Catalogue conditions, material, corner geometry, shock and contact with outer ring must be checked; ratio is not a safety factor and is not recalculated for altered groove geometry. Proposed width H13 (2.650–2.790) is an assumption. Nominal inner/outer ring positions yield 0.20/0.35 mm gap.</p></section><section id="p05"><div class="tag">PHASE 13.05</div><h2>Dowel and mounting joint</h2><p>Round + diamond locator concept [4]: round constrains X/Y, relieved pin clocks rotation; relief along line joining centres. Existing cylindrical holes may remain. Fit mounting ends independently; g6 locating ends are custom candidates, not standard m6 dowels.</p><figure><svg viewBox="0 0 600 200" role="img" aria-label="Round and diamond locating arrangement" xmlns="http://www.w3.org/2000/svg" font-family="system-ui" font-size="13"><rect x="40" y="40" width="520" height="120" rx="10" fill="#dfe8ee" stroke="#536477"/><circle cx="120" cy="100" r="35" fill="white" stroke="#536477"/><circle cx="480" cy="100" r="35" fill="white" stroke="#536477"/><circle cx="120" cy="100" r="31" fill="#a6d6cf" stroke="#116b68"/><path d="M464 71Q480 65 496 71V129Q480 135 464 129Z" fill="#a6d6cf" stroke="#116b68"/><path d="M120 100H480" stroke="#536477" stroke-dasharray="5 4"/><text x="85" y="183">Round</text><text x="445" y="183">Diamond</text><text x="245" y="90">124 mm</text></svg><figcaption>Round and diamond locating arrangement. Schematic; not to scale.</figcaption></figure><div class="scroll"><table><thead><tr><th>Fit</th><th>Limits / clearance µm</th></tr></thead><tbody><tr><td>Ø6 H7</td><td>0 to +12</td></tr><tr><td>m6 pin</td><td> +4 to +12; fit −12 to +8</td></tr><tr><td>g6 pin</td><td>−12 to −4; fit +4 to +24</td></tr></tbody></table></div><div class="calculator" data-calc="pin"><div class="grid"><label>Hole deviation µm<input data-key="h" type="number" value="6" min="0" max="12" step="1"></label><label>Pin deviation µm<input data-key="p" type="number" value="-8" min="-12" max="12" step="1"></label></div><button type="button" data-reset>Reset design case</button><div class="grid" aria-live="polite"><div class="metric">Diametral clearance<strong data-out="c">—</strong></div><div class="metric">Radial clearance<strong data-out="r">—</strong></div></div><p data-error class="warn"></p></div><p>5 mm flange ligament; 4 mm boss clearance. Position Ø0.05 at both parts gives simplified combined radial error 0.05 mm versus minimum radial fit clearance 0.002 mm. This does not model rigid-body assembly freedom; verify pattern and relief.</p><p>4 × Ø11 normal clearance for M10 candidate; class 8.8, stress area 58 mm², proof stress 580 MPa assumed. 70% proof preload = 23.548 kN per bolt; four bolts = 94.192 kN clamp; μ=0.15 gives 14.129 kN nominal friction resistance. No separation assumed.</p><div class="calculator" data-calc="bolt"><div class="grid"><label>Bolt count<input data-key="n" type="number" value="4" min="1" max="4" step="1"></label><label>Proof preload fraction<input data-key="pre" type="number" value="0.7" min="0.1" max="0.9" step="0.05"></label><label>Interface friction<input data-key="mu" type="number" value="0.15" min="0.01" max="0.5" step="0.01"></label><label>Radial load N<input data-key="f" type="number" value="2000" min="1" max="15000" step="1"></label><label>Load factor<input data-key="lf" type="number" value="1.5" min="1" max="5" step="0.1"></label><label>Nut factor<input data-key="k" type="number" value="0.2" min="0.1" max="0.4" step="0.01"></label></div><button type="button" data-reset>Reset design case</button><div class="grid" aria-live="polite"><div class="metric">Individual preload<strong data-out="fi">—</strong></div><div class="metric">Total clamp<strong data-out="clamp">—</strong></div><div class="metric">Friction capacity<strong data-out="slip">—</strong></div><div class="metric">Capacity / factored demand<strong data-out="ratio">—</strong></div><div class="metric">Illustrative torque<strong data-out="torque">—</strong></div><div class="metric">Overturning moment<strong data-out="moment">—</strong></div></div><p data-error class="warn"></p></div><p>At nominal bearing centre z=35.65 mm, 2 kN gives 71.3 Nm. Idealized moment-equivalent force 324 N per tension-side bolt with 110 mm lever arm. Actual preload scatter, flange stiffness, thread engagement, support material, fatigue, friction and separation unresolved. Torque estimate is not an installation instruction.</p></section><section id="p06"><div class="tag">PHASE 13.06</div><h2>Assembly tolerance stack</h2><p>Locating A retains both rings axially; floating B must permit relative shaft/frame expansion. Do not duplicate locating housing unchanged. JTEKT 6405 catalogue [5] confirms envelope and minimum shaft abutment 33 mm; full housing abutment geometry remains unresolved. Ø40 opening may contact rotating components; obtain exact supplier drawing before changing geometry.</p><figure><svg viewBox="0 0 600 200" role="img" aria-label="Locating and floating bearing architecture" xmlns="http://www.w3.org/2000/svg" font-family="system-ui" font-size="13"><path d="M30 90H570V110H30Z" fill="#64748b"/><g fill="#dfe8ee" stroke="#536477"><rect x="70" y="30" width="65" height="60"/><rect x="70" y="110" width="65" height="60"/><rect x="465" y="30" width="65" height="60"/><rect x="465" y="110" width="65" height="60"/></g><g fill="#116b68"><rect x="85" y="68" width="35" height="22"/><rect x="85" y="110" width="35" height="22"/><rect x="480" y="68" width="35" height="22"/><rect x="480" y="110" width="35" height="22"/></g><path d="M78 65V90M127 65V90M78 110V135M127 110V135" stroke="#4777aa" stroke-width="3"/><path d="M470 58H525M470 58l8 -5m-8 5l8 5M525 58l-8 -5m8 5l-8 5" stroke="#116b68" fill="none"/><text x="65" y="20">A locating</text><text x="455" y="20">B floating</text><text x="260" y="150">300 mm span</text></svg><figcaption>Locating and floating bearing architecture. Schematic; not to scale.</figcaption></figure><div class="calculator" data-calc="stack"><div class="grid"><label>Pocket depth mm<input data-key="p" type="number" value="29.85" min="29" max="31" step="0.01"></label><label>Pocket ± tolerance mm<input data-key="pt" type="number" value="0.05" min="0" max="0.3" step="0.01"></label><label>Margin mm<input data-key="n" type="number" value="6" min="5" max="7" step="0.01"></label><label>Margin ± tolerance mm<input data-key="nt" type="number" value="0.05" min="0" max="0.3" step="0.01"></label><label>Groove width mm<input data-key="m" type="number" value="2.65" min="2.5" max="3" step="0.01"></label><label>Width plus tolerance mm<input data-key="mt" type="number" value="0.14" min="0" max="0.3" step="0.01"></label><label>Bearing width minus tolerance mm<input data-key="bt" type="number" value="0.12" min="0" max="0.3" step="0.01"></label><label>Ring thickness minus tolerance mm<input data-key="st" type="number" value="0.07" min="0" max="0.2" step="0.01"></label></div><button type="button" data-reset>Reset design case</button><div class="grid" aria-live="polite"><div class="metric">Worst inner-position gap<strong data-out="inner">—</strong></div><div class="metric">Minimum outer-stop gap<strong data-out="outer">—</strong></div><div class="metric">Maximum outer-stop gap<strong data-out="max">—</strong></div></div><p data-error class="warn"></p></div><p>Nominal 0.20–0.35 mm; assumed stack −0.04 mm inner-position gap, +0.25 mm minimum outer-stop gap, +0.64 mm maximum. Negative inner-position gap alone does not prevent installation. Bearing width limits and width upper tolerance provisional. Selective shim example: 0.35−0.05=0.30 mm; target 0.05 provisional, no preload specified. Bolted cover is alternative.</p><p>Ø25 k6 working limits +2/+15 µm; normal bearing bore −10/0 µm; interference 2–25 µm. CN/C3 selection requires actual fit-induced and thermal internal clearance calculation.</p><div class="calculator" data-calc="floating"><div class="grid"><label>Housing lower deviation µm (H7=0, G7=10, F7=30)<input data-key="fit" type="number" value="10" min="0" max="30" step="10"></label><label>Housing °C<input data-key="h" type="number" value="35" min="10" max="60" step="1"></label><label>Ring °C<input data-key="b" type="number" value="45" min="10" max="60" step="1"></label></div><button type="button" data-reset>Reset design case</button><div class="grid" aria-live="polite"><div class="metric">Minimum operating clearance<strong data-out="lo">—</strong></div><div class="metric">Maximum operating clearance<strong data-out="hi">—</strong></div></div><p data-error class="warn"></p></div><p>H7/G7/F7 nominal clearance ranges 0–43 / 10–53 / 30–73 µm. G7 minimum −1.2 µm in representative case; F7 minimum +18.8 µm but −0.8 µm in severe case. No final selection.</p><div class="calculator" data-calc="travel"><div class="grid"><label>Span mm<input data-key="l" type="number" value="300" min="150" max="600" step="1"></label><label>Shaft °C<input data-key="s" type="number" value="60" min="10" max="60" step="1"></label><label>Frame °C<input data-key="f" type="number" value="30" min="10" max="60" step="1"></label><label>Assembly allowance mm<input data-key="a" type="number" value="0.2" min="0" max="0.5" step="0.01"></label><label>Manufacturing allowance mm<input data-key="m" type="number" value="0.15" min="0" max="0.5" step="0.01"></label><label>Reserve mm<input data-key="r" type="number" value="0.1" min="0" max="0.3" step="0.01"></label></div><button type="button" data-reset>Reset design case</button><div class="grid" aria-live="polite"><div class="metric">Relative thermal displacement<strong data-out="d">—</strong></div><div class="metric">Directional allowance<strong data-out="req">—</strong></div><div class="metric">Rounded allowance<strong data-out="round">—</strong></div><div class="metric">Total travel window<strong data-out="total">—</strong></div></div><p data-error class="warn"></p></div><p>Equal steel α assumed. Default 0.1035 mm relative expansion, 0.5535 mm directional budget rounded to 0.60 mm each way. Allowances illustrative; prevent double counting actual stack. Seal carrier must permit travel.</p></section><section id="p07"><div class="tag">PHASE 13.07</div><h2>GD&T engineering justification</h2><p>ISO GPS framework: ISO 1101, 5459, 5458, 286, 14405-1, 8015, 14253-1, 22081; review ISO 2768:2026 [6]. Full normative text not inspected. A mounting plane removes Z translation and X/Y rotation; B seat axis removes X/Y translation; C left dowel clocks Z rotation. This manufacturing datum system differs from functional mounting plane + round/diamond locators; establish alignment transfer.</p><figure><svg viewBox="0 0 600 200" role="img" aria-label="Datum reference system (plan schematic)" xmlns="http://www.w3.org/2000/svg" font-family="system-ui" font-size="13"><rect x="180" y="20" width="240" height="145" rx="8" fill="#dfe8ee" stroke="#536477"/><circle cx="300" cy="92" r="49" fill="white" stroke="#4777aa" stroke-width="2"/><circle cx="200" cy="92" r="7" fill="#a6d6cf" stroke="#116b68"/><path d="M200 92H300M300 30V155" stroke="#536477" stroke-dasharray="5 4"/><path d="M200 92L135 50H90M300 92L440 50H500M300 165V185" stroke="#536477" fill="none"/><g fill="#172b40"><text x="70" y="48">C</text><text x="510" y="48">B</text><text x="310" y="190">A mounting face</text></g></svg><figcaption>Datum reference system (plan schematic). Schematic; not to scale.</figcaption></figure><div class="scroll"><table><thead><tr><th>FCF</th><th>Current control</th><th>Feature</th><th>Process / inspection</th><th>Decision</th></tr></thead><tbody><tr><td>01</td><td>Flatness 0.05</td><td>Mounting face A</td><td>Finish mill / CMM or surface plate</td><td>Retain provisionally; clamp distortion</td></tr><tr><td>02</td><td>Cylindricity 0.006</td><td>Bearing seat</td><td>Precision bore / form instrument</td><td>Retain pending capability</td></tr><tr><td>03</td><td>Perpendicularity Ø0.02 A</td><td>Bearing axis</td><td>Precision bore / scanning CMM</td><td>Assembly alignment budget</td></tr><tr><td>04</td><td>Perpendicularity 0.013 B</td><td>Shoulder</td><td>Face / axial runout inspection</td><td>Candidate total runout 0.008 B</td></tr><tr><td>05</td><td>Position Ø0.10 A B</td><td>Clearance bore</td><td>Bore / CMM</td><td>Reassess Ø40 opening</td></tr><tr><td>06</td><td>Position Ø0.05 A B</td><td>Left dowel</td><td>Ream / CMM</td><td>Check radial TED and mating fit</td></tr><tr><td>07</td><td>Position Ø0.05 A B C</td><td>Right dowel</td><td>Ream / CMM</td><td>Round–diamond tolerance stack</td></tr><tr><td>08</td><td>Position Ø0.20 A B C</td><td>4 mounting holes</td><td>Drill / CMM pattern</td><td>Review ISO 5458</td></tr><tr><td>09</td><td>Surface profile 0.5 A B C</td><td>Eight flange peripheral faces</td><td>Contour mill / CMM</td><td>±0.25 zone; scope all around</td></tr></tbody></table></div><p>Flange characteristic diagonal 198 mm; IT7 benchmark 46 µm (not a mandatory flatness requirement). Profile default equally disposed ±0.25 mm, opposing planar faces 139.5–140.5 mm in simplified envelope. Audit all 11 TEDs; reference (8) not a manufacturing tolerance. FCFs remain graphical SVG, not semantic PMI.</p><div class="calculator" data-calc="pattern"><div class="grid"><label>Minimum hole diameter mm<input data-key="h" type="number" value="11" min="10.5" max="11.5" step="0.05"></label><label>Maximum bolt diameter mm<input data-key="b" type="number" value="10" min="9.7" max="10.2" step="0.05"></label><label>Housing position tolerance mm<input data-key="ph" type="number" value="0.2" min="0" max="1" step="0.05"></label><label>Support position tolerance mm<input data-key="pf" type="number" value="0.2" min="0" max="1" step="0.05"></label></div><button type="button" data-reset>Reset design case</button><div class="grid" aria-live="polite"><div class="metric">Nominal radial clearance<strong data-out="r">—</strong></div><div class="metric">Combined radial error<strong data-out="e">—</strong></div><div class="metric">Remaining margin<strong data-out="c">—</strong></div></div><p data-error class="warn"></p></div><p>Single-hole screening, not complete pattern proof.</p><div class="calculator" data-calc="inspect"><div class="grid"><label>Geometric tolerance µm<input data-key="t" type="number" value="6" min="1" max="500" step="1"></label><label>Target tolerance/uncertainty ratio<input data-key="r" type="number" value="4" min="2" max="10" step="1"></label></div><button type="button" data-reset>Reset design case</button><div class="grid" aria-live="polite"><div class="metric">Target uncertainty<strong data-out="u">—</strong></div><div class="metric">Percentage of tolerance<strong data-out="p">—</strong></div></div><p data-error class="warn"></p></div><p>4:1 is project planning target, not ISO 14253 acceptance rule. At 6 µm target uncertainty ≤1.5 µm.</p><div class="scroll"><table><thead><tr><th>ID</th><th>Action</th><th>Status</th></tr></thead><tbody><tr><td>EC01</td><td>Evaluate H7 envelope</td><td>Review</td></tr><tr><td>EC02</td><td>Shoulder total axial runout 0.008 B</td><td>Candidate</td></tr><tr><td>EC03</td><td>Shoulder Ra 1.6</td><td>Candidate</td></tr><tr><td>EC04/05</td><td>Groove diameter and width explicit limits</td><td>Diameter verified; width pending</td></tr><tr><td>EC06</td><td>DIN 472-80 designation</td><td>Candidate</td></tr><tr><td>EC07</td><td>Reassess Ø40 opening</td><td>Unresolved</td></tr><tr><td>EC08</td><td>Selective shim / cover</td><td>Candidate</td></tr><tr><td>EC09</td><td>Floating variant and travel</td><td>Develop</td></tr><tr><td>EC10</td><td>Round/diamond mating pins</td><td>Candidate</td></tr><tr><td>EC11</td><td>General tolerances edition</td><td>Review</td></tr><tr><td>EC12</td><td>CN/C3 operating clearance</td><td>Unresolved</td></tr></tbody></table></div><p>Before release also validate structural stress, housing stiffness, lubrication, mounting, shaft fatigue/deflection, ring contact and assembly interference. No manufacturing release.</p></section><section><h2>Reference register and verification boundaries</h2><ol><li><a href="https://www.skf.com/uk/products/rolling-bearings/principles-of-rolling-bearing-selection/bearing-selection-process/bearing-interfaces/seat-tolerances-for-standard-conditions">SKF — Seat tolerances for standard conditions</a>, envelope requirement.</li><li><a href="https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf">SKF — Bearing interfaces, B.6</a>, general accuracy guidance (search extract only).</li><li><a href="https://www.beneri.com/en/prodotto/din-472">Beneri — DIN 472</a>, size 80 row, nominal dimensions and capacities.</li><li><a href="https://www.carrlane.com/product/locating-pins/locating-pins/round-diamond-locating-pins/press-fit-type">Carr Lane — Round and diamond locators</a>, constraint rationale.</li><li><a href="https://www.jtekt.co.jp/products/bearing/en/p/detail/?pno=6405">JTEKT — 6405</a>, catalogue search result; full abutment drawing not retrieved.</li><li><a href="https://www.iso.org/standard/85741.html?browse=ics">ISO 2768:2026 catalogue entry</a>, edition review required.</li><li><a href="https://www.sizemarker.com/tools/iso-286-tolerance-chart">ISO 286 secondary fit table</a>, dimensional screening; check authoritative tables before release.</li></ol><p>Sources rechecked by search 28 Nov 2026; full standards and all supplier tables not independently inspected. Thermal coefficients, bearing width/OD/bore tolerances, fastener properties and several allowance values are working assumptions. Original vector illustrations replace chat photographs; no external assets or runtime network calls. Calculators reproduce the engineering models, not every chat widget verbatim. Browser visual testing is pending.</p></section><section id="aac"><div class="tag">PHASE 13.09 · REVISION AAC · 28 NOV 2026</div><h2>Engineering corrections and CAD integrity checkpoint</h2><p><strong>Design Proposal — not manufacturing release.</strong> The local native V2 model was saved and audited by the operator. Remote CAD synchronization and PDF/STEP exports are recorded in the final export section below. Earlier geometry tables and calculators intentionally retain the AAB baseline; use this section for AAC values.</p><h3>Revision AAB to AAC change register</h3><div class="scroll"><table><thead><tr><th>Feature</th><th>AAB</th><th>AAC</th><th>Rationale</th></tr></thead><tbody><tr><td>Clearance bore</td><td>Ø40</td><td>Ø68 ±0.10 mm</td><td>Increase rotating-part clearance; below candidate catalogue maximum Ø72</td></tr><tr><td>Shoulder radial width</td><td>20</td><td>6 mm nominal</td><td>Retain outer-ring support; contact/strength pending</td></tr><tr><td>Bearing seat</td><td>Ø80 H7</td><td>Ø80 H7 Ⓔ</td><td>Envelope requirement; native nominal dimension</td></tr><tr><td>FCF04</td><td>Perpendicularity 0.013 B</td><td>Total axial runout 0.008 B</td><td>Controls shoulder axial surface variation; project candidate</td></tr><tr><td>Shoulder and bore finish</td><td>Ra 1.6 µm</td><td>Ra 1.6 µm</td><td>Existing symbols retained</td></tr><tr><td>Groove diameter</td><td>Ø83.5</td><td>Ø83.5 +0.35/0</td><td>DIN 472-80 candidate catalogue</td></tr><tr><td>Groove width</td><td>2.65</td><td>2.65 +0.14/0</td><td>H13 equivalent</td></tr><tr><td>Pocket depth</td><td>29.85</td><td>29.85 ±0.05</td><td>Match preliminary axial stack</td></tr><tr><td>Edge margin</td><td>6</td><td>6 ±0.05</td><td>Match preliminary axial stack; minimum 5.95</td></tr><tr><td>Ring designation</td><td>Absent</td><td>DIN 472-80</td><td>Native annotation, osifont 3.5 mm, X350 Y232</td></tr><tr><td>General tolerances</td><td>ISO 2768-m</td><td>ISO 2768-1:1989 (m)</td><td>Dated legacy edition retained deliberately; migration review pending</td></tr><tr><td>Revision</td><td>AAB</td><td>AAC</td><td>28 Nov 2026; Design Proposal</td></tr></tbody></table></div><h3>Shoulder opening selection and material removal</h3><p>Candidate JTEKT 6405 catalogue <a href="https://koyo.jtekt.co.jp/en/products/detail/print.php?pno=6405">product data</a> was cited during the design discussion: maximum housing abutment diameter 72 mm, minimum shaft abutment 33 mm, maximum abutment radius 1.5 mm, dynamic/static ratings 45.2/19.4 kN. These supplier values require final confirmation against the purchased variant; the companion bearing life report used different generic ratings and must be reconciled. Ø68 is a project selection, not a supplier-mandated diameter. Maximum abutment diameter alone does not prove inner-ring clearance.</p><p class="formula">Shoulder width = (80 − d)/2; cut length = 55 − 29.85 = 25.15 mm; ΔV = π/4 × (d² − 40²) × 25.15; V = V_AAB − ΔV; mass = V × 7850 × 10⁻⁹ kg.</p><figure><svg viewBox="0 0 600 245" role="img" aria-label="AAB and AAC concentric shoulder geometry, plan schematic"><g stroke="#536477" fill="#e0e8ef"><circle cx="150" cy="110" r="96"/><circle cx="450" cy="110" r="96"/></g><g fill="#a6d6cf" stroke="#116b68"><circle cx="150" cy="110" r="70"/><circle cx="450" cy="110" r="70"/></g><g fill="white" stroke="#536477"><circle cx="150" cy="110" r="35"/><circle cx="450" cy="110" r="59.5"/></g><circle cx="450" cy="110" r="63" stroke="#a66b22" stroke-dasharray="5 4" fill="none"/><g stroke="#536477" stroke-dasharray="6 3"><path d="M45 110H255M150 5V215M345 110H555M450 5V215"/></g><g text-anchor="middle" font-size="14" fill="#172b40"><text x="150" y="114">Ø40</text><text x="450" y="114">Ø68</text><text x="150" y="230">AAB: 20 mm shoulder</text><text x="450" y="230">AAC: 6 mm shoulder</text></g></svg><figcaption>Concentric nominal cross-section; orange dashed circle represents Ø72 catalogue maximum. Green is geometric shoulder, not verified bearing contact area.</figcaption></figure><div class="calculator" data-calc="aacshoulder"><div class="grid"><label>Bore diameter (mm)<input data-key="d" type="number" value="68" min="40" max="76" step="0.1"></label><label>Symmetric size tolerance (mm)<input data-key="tol" type="number" value="0.1" min="0" max="0.5" step="0.01"></label><label>Diametral position tolerance (mm)<input data-key="pos" type="number" value="0.1" min="0" max="0.5" step="0.01"></label><label>Density (kg/m³)<input data-key="rho" type="number" value="7850" min="7000" max="8500" step="10"></label></div><button type="button" data-reset>Reset AAC design case</button><div class="grid" aria-live="polite"><div class="metric">Nominal shoulder<strong data-out="w">—</strong></div><div class="metric">Minimum concentric shoulder<strong data-out="wmin">—</strong></div><div class="metric">Illustrative eccentric shoulder<strong data-out="ecc">—</strong></div><div class="metric">Margin below Ø72<strong data-out="margin">—</strong></div><div class="metric">Additional cut volume<strong data-out="cut">—</strong></div><div class="metric">Estimated remaining volume<strong data-out="vol">—</strong></div><div class="metric">Estimated mass<strong data-out="mass">—</strong></div><div class="metric">Mass reduction<strong data-out="saving">—</strong></div></div><p data-error class="warn"></p></div><p>Illustrative eccentric shoulder subtracts half the position-zone diameter from the concentric estimate; assumes coincident nominal datum axes and straight circular surfaces, does not include datum establishment, tilt, form, chamfers or fillets. Negative catalogue margin indicates diameter limit exceeded. No contact or structural validation is implied.</p><div class="scroll"><table><thead><tr><th>Measured CAD / estimated mass</th><th>AAB</th><th>AAC</th></tr></thead><tbody><tr><td>Volume mm³</td><td>483604.251596</td><td>423871.893836</td></tr><tr><td>Mass at assumed 7850 kg/m³</td><td>3.796 kg</td><td>3.327 kg</td></tr><tr><td>Envelope</td><td>140 × 140 × 55 mm</td><td>140 × 140 × 55 mm</td></tr></tbody></table></div><p>Observed removed volume 59732.357760 mm³; mass reduction approximately 0.469 kg (12.35%). Theoretical cut agrees within rounding. Minimum concentric shoulder at Ø68.10 is 5.95 mm; simplified eccentric estimate 5.90 mm. Remaining catalogue diameter margin 3.90 mm. Verify strength and contact before release.</p><h3>Final proposed functional dimensions</h3><div class="scroll"><table><thead><tr><th>Feature</th><th>Drawing specification</th><th>Limits mm</th></tr></thead><tbody><tr><td>Bearing seat</td><td>Ø80 H7 Ⓔ</td><td>80.000–80.030</td></tr><tr><td>Clearance bore</td><td>Ø68 ±0.10</td><td>67.90–68.10</td></tr><tr><td>Pocket depth</td><td>29.85 ±0.05</td><td>29.80–29.90</td></tr><tr><td>Groove diameter</td><td>Ø83.5 +0.35/0</td><td>83.50–83.85</td></tr><tr><td>Groove width</td><td>2.65 +0.14/0</td><td>2.65–2.79</td></tr><tr><td>Edge margin</td><td>6 ±0.05</td><td>5.95–6.05</td></tr><tr><td>Dowel holes</td><td>2 × Ø6 H7</td><td>6.000–6.012</td></tr><tr><td>Mounting holes</td><td>4 × Ø11</td><td>General tolerance applies</td></tr></tbody></table></div><p>Nominal envelope 140 × 140 × 55; flange thickness 15, boss Ø110, bearing width 21, dowel spacing 124, mounting pattern 110 × 110. Pocket/edge tolerances now match Phase 13.06; the earlier −0.04 mm inner-position gap and +0.64 mm maximum outer-stop gap remain screening outcomes, not an approved axial location solution.</p><h3>GD&T register — AAC</h3><div class="scroll"><table><thead><tr><th>FCF</th><th>Control</th><th>Tolerance mm</th><th>Datum</th></tr></thead><tbody><tr><td>01</td><td>Flatness</td><td>0.05</td><td>—</td></tr><tr><td>02</td><td>Cylindricity</td><td>0.006</td><td>—</td></tr><tr><td>03</td><td>Perpendicularity</td><td>Ø0.02</td><td>A</td></tr><tr><td>04</td><td>Total axial runout</td><td>0.008</td><td>B</td></tr><tr><td>05</td><td>Position</td><td>Ø0.10</td><td>A B</td></tr><tr><td>06</td><td>Position</td><td>Ø0.05</td><td>A B</td></tr><tr><td>07</td><td>Position</td><td>Ø0.05</td><td>A B C</td></tr><tr><td>08</td><td>Position</td><td>Ø0.20</td><td>A B C</td></tr><tr><td>09</td><td>Surface profile</td><td>0.5</td><td>A B C</td></tr></tbody></table></div><p>Datum A mounting face, B bearing axis, C left locating hole. FCF04 arrow refined to 1.2 mm width / 1.8 mm height; FCF05 at X263.2 Y82.6; Datum B and FCF03 aligned at Y133.8. All nine FCFs and three datum symbols locked; SVG graphics only, not semantic PMI. Section A–A base Flange_Profile_View, stretch 0.8; top cut line hidden and profile cut line enabled. Visual checks confirmed the layout; standard-compliance and complete tolerance-zone definition still require independent review.</p><h3>BUG-004 — Native TechDraw tolerance display</h3><p>FreeCAD 1.1.4 on macOS: stored ±0.05 mm appeared as ±50 with %w, then ±50.00 with %f. Observed behaviour is consistent with automatic unit scaling followed by unit omission; underlying code not independently inspected. Related issue <a href="https://github.com/FreeCAD/FreeCAD/issues/29490">FreeCAD #29490</a> was cited in the investigation; issue status not rechecked here.</p><div class="scroll"><table><thead><tr><th>Object</th><th>Stored upper/lower mm</th><th>Literal upper/lower</th></tr></thead><tbody><tr><td>Dimension009 (clearance)</td><td>+0.10 / −0.10</td><td>0.10 / -0.10</td></tr><tr><td>Dimension011 (depth)</td><td>+0.05 / −0.05</td><td>0.05 / -0.05</td></tr><tr><td>DimGrooveMargin</td><td>+0.05 / −0.05</td><td>0.05 / -0.05</td></tr></tbody></table></div><p>Verified workaround: Arbitrary=False, EqualTolerance=True, ArbitraryTolerances=True; set OverTolerance/UnderTolerance numerically, set FormatSpecOverTolerance and FormatSpecUnderTolerance to literal strings. Nominal remains parametric; displayed text is manually controlled. The groove diameter and width retain native automatic tolerance formatting. Future edits must synchronize both representations and verify exported PDF, including on Windows. No upstream software fix claimed.</p><h3>Integrity audit — operator console record</h3><div class="scroll"><table><thead><tr><th>Check</th><th>Recorded result</th></tr></thead><tbody><tr><td>Shape validity / solid count</td><td>True / 1</td></tr><tr><td>Volume</td><td>423871.893836 mm³</td></tr><tr><td>Expressions</td><td>34</td></tr><tr><td>Native dimensions</td><td>24, all locked and up-to-date</td></tr><tr><td>TEDs</td><td>11</td></tr><tr><td>FCFs / datums</td><td>9 / 3, all locked</td></tr><tr><td>Object error states</td><td>0</td></tr><tr><td>Title block</td><td>CAD-001-DRW-001; AAC; 28 Nov 2026; 1:2</td></tr><tr><td>Material / status</td><td>C45 steel (1.0503) / Design Proposal</td></tr><tr><td>Native checkpoint</td><td>Saved locally at audit; later synchronized (see final export record)</td></tr></tbody></table></div><p>Intermediate unsaved annotation changes were lost when the document was closed, then restored and saved. Subsequent visual verification and immediate saves preserved the changes. This audit verifies document state, not actual manufacturing or ISO conformity. The 1989 general tolerance edition is a deliberate project choice, not a claim of current-standard compliance.</p><h3>Outstanding release gates</h3><ul><li>Verify detailed supplier bearing abutment geometry, rotating clearance, corner radius and shoulder strength/stiffness under actual loads.</li><li>Resolve locating shim or cover, floating housing variant, travel, shaft fit, CN/C3, bearing life supplier ratings and seal arrangement.</li><li>Validate alignment, dowel and bolt pattern compatibility, preload, fatigue, material condition, machining and measurement capability.</li><li>Review current ISO 2768 edition and full ISO GPS specifications; verify graphical symbols and TED definitions.</li><li>Export and visually inspect PDF, validate STEP geometry, then synchronize native AAC file and exports to private GitHub. No manufacturing approval.</li></ul></section><section id="aac-exports"><div class="tag">PHASE 13.09.29–31 · FINAL EXPORT RECORD · 28 NOV 2026</div><h2>Validated drawing, STEP exchange and private repository checkpoint</h2><p class="ok"><strong>CAD deliverables synchronized; export acceptance checks passed.</strong> Design Proposal only. This section supersedes pending export and remote-synchronization statements in earlier chronological records.</p><h3>PDF drawing verification</h3><p>CAD-001-DRW-001_AAC.pdf, one A3 landscape sheet, scale 1:2, revision AAC. Exported using FreeCAD 1.1.4 TechDraw on macOS. Initial export 629.86 KiB showed unwanted arc centre marks at flange corners. Diagnostic isolated FlangeProfileView.ViewObject.ArcCenterMarks=True; set False, preserved custom centre lines, ShowSectionLine=True and SectionLineMarks=True. Saved after visual confirmation, re-exported at 629.70 KiB (644813 bytes). Corrected uploaded PDF visually inspected: unwanted marks absent, five views, cutting plane, hatching, functional dimensions, graphical GD&amp;T, envelope symbol, ring designation and title block preserved. Native audit retained 24 locked dimensions and 11 TEDs. No geometric change; revision AAC retained because the drawing is an unreleased proposal. The cleanup removes automatic hole centre marks in that view as well. PDF appearance is not proof of standards compliance.</p><p><a href="../Drawings/CAD-001-DRW-001_AAC.pdf">Open verified engineering drawing (PDF)</a></p><h3>STEP AP214 round-trip validation</h3><p>Exported Bearing_Housing only via Import.export; ISO-10303-21, AUTOMOTIVE_DESIGN (AP214), Open CASCADE STEP processor 7.8, header timestamp 2026-11-28T14:05:00. Re-read with Part.read without modifying the original document. Numerical results below are the operator's recorded FreeCAD console measurements.</p><div class="scroll"><table><thead><tr><th>Property</th><th>Native</th><th>STEP</th></tr></thead><tbody><tr><td>Valid / closed single solid</td><td>Valid; 1 solid</td><td>True; closed; 1 solid</td></tr><tr><td>Shells</td><td>1</td><td>1</td></tr><tr><td>Faces</td><td>31</td><td>31</td></tr><tr><td>Edges</td><td>69</td><td>69</td></tr><tr><td>Vertices</td><td>44</td><td>44</td></tr><tr><td>Envelope mm</td><td>140 × 140 × 55</td><td>140 × 140 × 55</td></tr><tr><td>Volume mm³</td><td>423871.893835928</td><td>423871.893835926</td></tr><tr><td>Surface area mm²</td><td>69023.385299</td><td>69023.385299</td></tr><tr><td>Mass kg (7850 kg/m³)</td><td>3.327394</td><td>3.327394</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>Acceptance check</th><th>Project threshold</th><th>Result</th></tr></thead><tbody><tr><td>Valid geometry</td><td>True</td><td>PASS</td></tr><tr><td>Solid count</td><td>1</td><td>PASS</td></tr><tr><td>Closed geometry</td><td>True</td><td>PASS</td></tr><tr><td>Relative volume deviation</td><td>≤ 0.0001%</td><td>PASS; absolute 2 × 10⁻⁹ mm³ (reported)</td></tr><tr><td>Envelope deviation</td><td>≤ 0.001 mm</td><td>PASS; zero reported</td></tr><tr><td>Relative area deviation</td><td>≤ 0.0001%</td><td>PASS; zero reported</td></tr></tbody></table></div><p>Six of six checks passed. Identical topology counts and near-identical scalar properties support geometric exchange integrity; they do not prove pointwise geometric equality or semantic PMI transfer. STEP does not preserve the native feature tree, spreadsheet or drawing annotations. These acceptance limits are numerical translation criteria, not manufacturing tolerances.</p><h3>Private repository deliverables</h3><p>CAD checkpoint <a aria-disabled="true" title="Internal engineering evidence — not included in portfolio edition">51caa2d</a>, verified on private main branch. Commit comparison against 9f17d00 confirmed exactly three changed files; original V1 unchanged in this commit. Local and remote hashes matched and working tree was clean before this documentation update. Repository metadata and directory entries checked; binary contents were not independently re-imported from GitHub.</p><div class="scroll"><table><thead><tr><th>Deliverable</th><th>Bytes</th><th>Git blob SHA</th></tr></thead><tbody><tr><td><a aria-disabled="true" title="Internal engineering evidence — not included in portfolio edition">CAD-001_Bearing_Housing_V2.FCStd</a></td><td>130173</td><td><small style="overflow-wrap:anywhere">575aaadf6f20710674045243cbf4b863f1b14d01</small></td></tr><tr><td><a aria-disabled="true" title="Internal engineering evidence — not included in portfolio edition">CAD-001_Bearing_Housing_V2_AAC.step</a></td><td>34998</td><td><small style="overflow-wrap:anywhere">7e3659ace869c034f1fecdc6619a475a729c4fa0</small></td></tr><tr><td><a href="../Drawings/CAD-001-DRW-001_AAC.pdf">CAD-001-DRW-001_AAC.pdf</a></td><td>644813</td><td><small style="overflow-wrap:anywhere">2100ba1fd1794102eef3e383d4c2921b6a33226c</small></td></tr></tbody></table></div><p>Phase 13.09 CAD corrections and export record complete; local synchronization of this documentation revision and browser inspection are the final administrative steps. Physical engineering validation remains open: actual purchased bearing/ring dimensions and ratings, shoulder contact and structural strength, shaft fatigue/deflection, fit and thermal clearance, locating/floating assembly and shimming, seals, fastener and dowel joint, manufacturing and measurement capability. No manufacturing release.</p></section>
+
+<section id="floating-bearing-tolerance-disposition">
+
+<h2>Floating bearing — functional tolerance assessment</h2>
+
+<p><strong>Batch 78F.04 · 01 December 2026</strong></p>
+
+<p><strong>Disposition:</strong>
+Preliminary screening completed with open functional
+engineering holds. Native CAD geometry retained.</p>
+
+<h3>Axial travel allocation</h3>
+
+<div style="overflow-x:auto">
+<table>
+<thead><tr>
+<th>Parameter</th><th>Inward (mm)</th>
+<th>Outward (mm)</th>
+</tr></thead>
+<tbody>
+<tr><td>Nominal travel</td><td>1.0000</td><td>1.0000</td></tr>
+<tr><td>Shaft span allowance</td><td>0.6200</td><td>0.5000</td></tr>
+<tr><td>Sampled thermal demand</td><td>0.0702</td><td>0.1755</td></tr>
+<tr><td>Unallocated tolerance budget</td>
+<td>0.3098</td><td>0.3245</td></tr>
+<tr><td>Illustrative adverse locating movement</td>
+<td>0.3500</td><td>0.3500</td></tr>
+<tr><td>Illustrative residual</td>
+<td>-0.0402</td><td>-0.0255</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>The locating-side inner retention gap is
+0.350 mm. The outer retention gap is
+0.200 mm with 0.150 mm
+additional outward retaining-ring play.</p>
+
+<p>These values identify a credible retention sensitivity.
+They do not establish actual shaft endplay.
+Interference fits, friction, bearing internal clearance
+and load-dependent contact remain unverified.</p>
+
+<h3>Housing bore sliding-fit screening</h3>
+
+<div style="overflow-x:auto">
+<table>
+<thead><tr>
+<th>Fit</th><th>Initial minimum (um)</th>
+<th>Initial maximum (um)</th>
+<th>Minimum at 20 K (um)</th>
+<th>Minimum at 50 K (um)</th>
+</tr></thead>
+<tbody><tr><td>H7</td><td>0.00</td><td>43.00</td><td>-18.72</td><td>-46.80</td></tr><tr><td>G7</td><td>10.00</td><td>53.00</td><td>-8.72</td><td>-36.80</td></tr><tr><td>F7</td><td>30.00</td><td>73.00</td><td>11.28</td><td>-16.80</td></tr></tbody>
+</table>
+</div>
+
+<p>Equal illustrative thermal coefficients of
+11.7 x 10^-6/K and an 80 mm nominal diameter were used.
+The minimum clearance decreases by 0.936 micrometres
+per kelvin of outer-ring temperature rise relative
+to the housing.</p>
+
+<p>Published catalogue dimensional values were
+cross-checked. H7 remains a locating housing candidate.
+F7 is a floating housing candidate for further
+assessment, not a selected manufacturing fit.</p>
+
+<p>Neither the actual bearing tolerance class nor
+operating temperature differences are confirmed.
+Housing distortion and sliding friction are not
+included in this simplified model.</p>
+
+<h3>Open functional engineering requirements</h3>
+
+<div style="overflow-x:auto">
+<table>
+<thead><tr>
+<th>Hold</th><th>Requirement</th><th>Status</th>
+</tr></thead>
+<tbody><tr><td>FB01</td><td>Locating bearing axial retention and endplay</td><td>OPEN</td></tr><tr><td>FB02</td><td>Floating bore fit and positive sliding clearance</td><td>OPEN</td></tr><tr><td>FB03</td><td>Independent housing/support positioning tolerance</td><td>OPEN</td></tr><tr><td>FB04</td><td>Bearing and retaining-ring supplier conformity</td><td>OPEN</td></tr><tr><td>FB05</td><td>Operating temperatures and material confirmation</td><td>OPEN</td></tr><tr><td>FB06</td><td>Retaining-ring and groove load capacity</td><td>OPEN</td></tr><tr><td>FB07</td><td>Required residual functional clearance reserve</td><td>OPEN</td></tr></tbody>
+</table>
+</div>
+
+<p>Support frame development may proceed provisionally.
+All functional bearing holds must remain visible
+during final design review.</p>
+
+<p><strong>Engineering evidence:</strong>
+<a aria-disabled="true" title="Internal engineering evidence — not included in portfolio edition">
+Axial tolerance budget</a> |
+<a aria-disabled="true" title="Internal engineering evidence — not included in portfolio edition">
+Fit and locating geometry</a> |
+<a aria-disabled="true" title="Internal engineering evidence — not included in portfolio edition">
+Engineering disposition</a></p>
+
+<p><strong>Catalogue references:</strong>
+<a href="https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/Rolling_bearings_-_17000_1_EN_pdf_preview_medium.pdf">SKF</a> |
+<a href="https://www.notice-facile.com/en/manual/1705708/timken%2Bcompany%2Btimken-engineering-manual-10424">Timken</a>.</p>
+
+<p><strong>Functional and manufacturing release:</strong>
+NOT APPROVED.</p>
+
+</section>
+
+
+
+<style id="cad-fem-visual-style">
+.cad-fem-section {
+    margin:42px 0;
+    padding-top:16px;
+    border-top:2px solid #d5dee7;
+}
+.cad-fem-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px;
+    margin:24px 0;
+}
+.cad-fem-figure {
+    margin:0;
+    padding:12px;
+    border:1px solid #d5dee7;
+    background:#fff;
+    break-inside:avoid;
+}
+.cad-fem-figure img {
+    display:block;
+    width:100%;
+    height:auto;
+}
+.cad-fem-figure figcaption {
+    padding:12px 4px 4px;
+    font-size:13px;
+    line-height:1.55;
+    color:#526579;
+}
+.cad-fem-figure figcaption strong {
+    display:block;
+    color:#17324d;
+    margin-bottom:5px;
+}
+.cad-fem-note {
+    background:#f3f6f9;
+    border-left:3px solid #8295a8;
+    padding:15px 20px;
+    margin:18px 0;
+}
+@media(max-width:850px) {
+    .cad-fem-grid {
+        grid-template-columns:1fr;
+    }
+}
+@media print {
+    .cad-fem-grid {
+        grid-template-columns:1fr;
+    }
+}
+</style>
+
+
+<section id="housing-visual-evidence">
+
+<style>
+#housing-visual-evidence .cad-hm02-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+    margin:20px 0 32px;
+}
+#housing-visual-evidence figure {
+    margin:0;
+    padding:12px;
+    border:1px solid #d5dde5;
+    border-radius:6px;
+    background:#fff;
+    color:#172536;
+    break-inside:avoid;
+}
+#housing-visual-evidence figure img {
+    display:block;
+    width:100%;
+    height:auto;
+}
+#housing-visual-evidence figcaption {
+    font-size:0.88em;
+    line-height:1.55;
+    padding:8px 0;
+}
+#housing-visual-evidence .cad-hm02-table {
+    width:100%;
+    border-collapse:collapse;
+    margin:20px 0;
+}
+#housing-visual-evidence .cad-hm02-table td,
+#housing-visual-evidence .cad-hm02-table th {
+    padding:9px;
+    border:1px solid #aeb9c4;
+    text-align:left;
+}
+#housing-visual-evidence .cad-hm02-note {
+    border-left:3px solid #64748b;
+    padding:12px 18px;
+    margin:18px 0;
+}
+@media(max-width:850px) {
+    #housing-visual-evidence .cad-hm02-grid {
+        grid-template-columns:1fr;
+    }
+}
+</style>
+
+<h2>Housing finite element assessment — LC03</h2>
+
+<p>
+Independent structural screening of the locating and floating
+housing variants using native FreeCAD HM02 quadratic tetrahedral
+meshes and corrected CalculiX 2.23 solutions.
+</p>
+
+<h3>Model definition</h3>
+
+<table class="cad-hm02-table">
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Housing A — Locating</th>
+<th>Housing B — Floating</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Nodes</td><td>42,454</td><td>41,828</td></tr>
+<tr><td>C3D10 elements</td><td>24,593</td><td>24,259</td></tr>
+<tr><td>Candidate material</td><td>C45</td><td>C45</td></tr>
+<tr><td>Elastic modulus</td><td>210 GPa</td><td>210 GPa</td></tr>
+<tr><td>Poisson ratio</td><td>0.30</td><td>0.30</td></tr>
+<tr><td>Axial force</td><td>600 N</td><td>0 N</td></tr>
+<tr><td>Vertical force</td><td>−4,001.759 N</td><td>−3,998.241 N</td></tr>
+<tr><td>Lateral force</td><td>−0.4975 N</td><td>+0.4976 N</td></tr>
+<tr><td>Bending moment My</td><td>+26.611 Nm</td><td>−26.083 Nm</td></tr>
+<tr><td>Mounting condition</td><td>Fully fixed plane</td><td>Fully fixed plane</td></tr>
+</tbody>
+</table>
+
+<p>
+The radial bearing loads are distributed as nonnegative
+compressive nodal forces. The locating housing additionally
+receives axial loading at its bearing shoulder.
+Small torsional reaction moments about X are omitted from
+the frictionless screening model.
+</p>
+
+<h3>Comparative numerical results</h3>
+
+<table class="cad-hm02-table">
+<thead>
+<tr>
+<th>Response parameter</th>
+<th>Housing A</th>
+<th>Housing B</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Maximum nodal von Mises stress</td><td>7.547</td><td>9.977</td><td>MPa</td></tr>
+<tr><td>95th percentile nodal stress</td><td>2.678</td><td>2.727</td><td>MPa</td></tr>
+<tr><td>99th percentile nodal stress</td><td>4.267</td><td>4.392</td><td>MPa</td></tr>
+<tr><td>Maximum total displacement</td><td>1.006</td><td>1.064</td><td>µm</td></tr>
+<tr><td>Seat nonrigid RMS displacement</td><td>0.320</td><td>0.336</td><td>µm</td></tr>
+<tr><td>Minimum nonrigid radial displacement</td><td>-0.149</td><td>-0.160</td><td>µm</td></tr>
+<tr><td>Maximum nonrigid radial displacement</td><td>0.642</td><td>0.693</td><td>µm</td></tr>
+<tr><td>Fitted transverse seat tilt</td><td>0.334</td><td>0.248</td><td>µrad</td></tr>
+</tbody>
+</table>
+
+<p>
+Housing B governs both the maximum nodal stress and maximum
+displacement in these two preliminary models.
+The peak nodal stress is 9.977 MPa
+and maximum displacement is
+1.064 µm.
+These results do not constitute a manufacturing release.
+</p>
+
+<h3>Numerical validation</h3>
+
+<table class="cad-hm02-table">
+<thead>
+<tr>
+<th>Verification</th>
+<th>Housing A</th>
+<th>Housing B</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DAT force residual (N)</td>
+<td>0.00001590</td>
+<td>0.00002111</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>DAT moment residual (Nmm)</td>
+<td>0.00073023</td>
+<td>0.00112494</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Maximum free-node load error (N)</td>
+<td>0.00006534</td>
+<td>0.00006368</td>
+<td>0.001</td>
+</tr>
+<tr>
+<td>Numerical validation</td>
+<td>PASS</td>
+<td>PASS</td>
+<td>Required</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+The original solutions were superseded following a concentrated
+load serialization discrepancy. Corrected R3 solutions passed
+prescribed-load agreement and independent DAT/FRD equilibrium
+checks without relaxing the acceptance limits.
+</p>
+
+<h3>Component-specific visual evidence</h3>
+
+<p>
+The following images are generated directly from the validated
+solver fields. Each quadratic exterior face is subdivided into
+four displayed triangles, with colours representing the mean
+nodal scalar on each triangle. Reported maxima are nodal maxima.
+</p>
+
+<h3>01 — Finite element mesh</h3>
+<div class="cad-hm02-grid">
+
+        <figure>
+            <h4>Housing A — Locating</h4>
+            <a href="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_A_01_Mesh.png">
+                <img
+                    src="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_A_01_Mesh.png"
+                    alt="Housing A — Locating — Finite element mesh"
+                    loading="lazy"
+                    width="1287"
+                    height="1416">
+            </a>
+            <figcaption>Actual exterior mesh of the verified C3D10 model.</figcaption>
+        </figure>
+        
+
+        <figure>
+            <h4>Housing B — Floating</h4>
+            <a href="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_B_01_Mesh.png">
+                <img
+                    src="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_B_01_Mesh.png"
+                    alt="Housing B — Floating — Finite element mesh"
+                    loading="lazy"
+                    width="1287"
+                    height="1416">
+            </a>
+            <figcaption>Actual exterior mesh of the verified C3D10 model.</figcaption>
+        </figure>
+        
+</div>
+<h3>02 — Loads and boundary conditions</h3>
+<div class="cad-hm02-grid">
+
+        <figure>
+            <h4>Housing A — Locating</h4>
+            <a href="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_A_02_Boundary_Conditions.png">
+                <img
+                    src="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_A_02_Boundary_Conditions.png"
+                    alt="Housing A — Locating — Loads and boundary conditions"
+                    loading="lazy"
+                    width="1514"
+                    height="1416">
+            </a>
+            <figcaption>Fixed mounting region and compression-only bearing loads. Arrow lengths indicate direction, not force magnitude.</figcaption>
+        </figure>
+        
+
+        <figure>
+            <h4>Housing B — Floating</h4>
+            <a href="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_B_02_Boundary_Conditions.png">
+                <img
+                    src="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_B_02_Boundary_Conditions.png"
+                    alt="Housing B — Floating — Loads and boundary conditions"
+                    loading="lazy"
+                    width="1514"
+                    height="1416">
+            </a>
+            <figcaption>Fixed mounting region and compression-only bearing loads. Arrow lengths indicate direction, not force magnitude.</figcaption>
+        </figure>
+        
+</div>
+<h3>03 — Von Mises stress</h3>
+<div class="cad-hm02-grid">
+
+        <figure>
+            <h4>Housing A — Locating</h4>
+            <a href="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_A_03_Von_Mises_Stress.png">
+                <img
+                    src="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_A_03_Von_Mises_Stress.png"
+                    alt="Housing A — Locating — Von Mises stress"
+                    loading="lazy"
+                    width="1408"
+                    height="1416">
+            </a>
+            <figcaption>Corrected nodal von Mises stress, displayed using a common 0–10 MPa contour scale.</figcaption>
+        </figure>
+        
+
+        <figure>
+            <h4>Housing B — Floating</h4>
+            <a href="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_B_03_Von_Mises_Stress.png">
+                <img
+                    src="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_B_03_Von_Mises_Stress.png"
+                    alt="Housing B — Floating — Von Mises stress"
+                    loading="lazy"
+                    width="1408"
+                    height="1416">
+            </a>
+            <figcaption>Corrected nodal von Mises stress, displayed using a common 0–10 MPa contour scale.</figcaption>
+        </figure>
+        
+</div>
+<h3>04 — Total displacement</h3>
+<div class="cad-hm02-grid">
+
+        <figure>
+            <h4>Housing A — Locating</h4>
+            <a href="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_A_04_Total_Displacement.png">
+                <img
+                    src="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_A_04_Total_Displacement.png"
+                    alt="Housing A — Locating — Total displacement"
+                    loading="lazy"
+                    width="1419"
+                    height="1416">
+            </a>
+            <figcaption>Actual total displacement using a common 0–1.1 µm scale.</figcaption>
+        </figure>
+        
+
+        <figure>
+            <h4>Housing B — Floating</h4>
+            <a href="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_B_04_Total_Displacement.png">
+                <img
+                    src="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_B_04_Total_Displacement.png"
+                    alt="Housing B — Floating — Total displacement"
+                    loading="lazy"
+                    width="1419"
+                    height="1416">
+            </a>
+            <figcaption>Actual total displacement using a common 0–1.1 µm scale.</figcaption>
+        </figure>
+        
+</div>
+<h3>05 — Magnified deformation</h3>
+<div class="cad-hm02-grid">
+
+        <figure>
+            <h4>Housing A — Locating</h4>
+            <a href="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_A_05_Deformed_Geometry.png">
+                <img
+                    src="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_A_05_Deformed_Geometry.png"
+                    alt="Housing A — Locating — Magnified deformation"
+                    loading="lazy"
+                    width="1470"
+                    height="1416">
+            </a>
+            <figcaption>Deformation magnified 2,000 times for visibility. The colour legend represents actual displacement.</figcaption>
+        </figure>
+        
+
+        <figure>
+            <h4>Housing B — Floating</h4>
+            <a href="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_B_05_Deformed_Geometry.png">
+                <img
+                    src="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_B_05_Deformed_Geometry.png"
+                    alt="Housing B — Floating — Magnified deformation"
+                    loading="lazy"
+                    width="1469"
+                    height="1416">
+            </a>
+            <figcaption>Deformation magnified 2,000 times for visibility. The colour legend represents actual displacement.</figcaption>
+        </figure>
+        
+</div>
+<h3>06 — Bearing-seat radial deformation</h3>
+<div class="cad-hm02-grid">
+
+        <figure>
+            <h4>Housing A — Locating</h4>
+            <a href="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_A_06_Bearing_Seat_Deformation.png">
+                <img
+                    src="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_A_06_Bearing_Seat_Deformation.png"
+                    alt="Housing A — Locating — Bearing-seat radial deformation"
+                    loading="lazy"
+                    width="1626"
+                    height="1416">
+            </a>
+            <figcaption>Nonrigid radial deformation after removal of fitted rigid motion. Common scale: −0.7 to +0.7 µm.</figcaption>
+        </figure>
+        
+
+        <figure>
+            <h4>Housing B — Floating</h4>
+            <a href="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_B_06_Bearing_Seat_Deformation.png">
+                <img
+                    src="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_B_06_Bearing_Seat_Deformation.png"
+                    alt="Housing B — Floating — Bearing-seat radial deformation"
+                    loading="lazy"
+                    width="1625"
+                    height="1416">
+            </a>
+            <figcaption>Nonrigid radial deformation after removal of fitted rigid motion. Common scale: −0.7 to +0.7 µm.</figcaption>
+        </figure>
+        
+</div>
+
+<div class="cad-hm02-note">
+<h3>Engineering limitations and release status</h3>
+<ul>
+<li>Preliminary linear-elastic structural screening only.</li>
+<li>Candidate C45 material strength is not certified.</li>
+<li>No yield-based safety factor is claimed.</li>
+<li>Mesh convergence has not been demonstrated.</li>
+<li>Actual rolling-element contact, bearing-ring flexibility,
+bolt preload and joint compliance are not modeled.</li>
+<li>Bearing-seat motion is not actual bearing misalignment.</li>
+<li>Fatigue, thermal coupling and manufacturing acceptance
+remain outside this simulation scope.</li>
+</ul>
+<p><strong>Manufacturing release: NOT APPROVED.</strong></p>
+</div>
+
+<h3>Engineering evidence</h3>
+<p>
+<a aria-disabled="true" title="Internal engineering evidence — not included in portfolio edition">Numerical assessment register</a>
+|
+<a aria-disabled="true" title="Internal engineering evidence — not included in portfolio edition">Visual evidence register</a>
+|
+<a href="../Images/FEM/Housing_LC03_20261201_220303_860378/Housing_FEM_Contact_Sheet.jpg">Complete FEM contact sheet</a>
+</p>
+
+</section>
+
+
+</main><script>
+const defaults={"b2":140,"b3":15,"b4":55,"b5":110,"b6":80,"b7":21,"b8":25,"b9":40,"b10":110,"b11":11,"b12":8,"b13":1,"b14":0.5,"b15":0.2,"b16":83.5,"b17":2.65,"b18":6,"b22":6,"b23":8,"density":7850};
+const $=id=>document.getElementById(id), f=(x,d=2)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const line=(x1,y1,x2,y2,c='#536477',dash='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-dasharray="'+dash+'"/>';
+const text=(x,y,t)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="#172b40" font-size="13">'+t+'</text>';
+function run(){const v=Object.fromEntries(Object.keys(defaults).map(k=>[k,$(k).value===''?NaN:Number($(k).value)]));if(Object.values(v).some(n=>!Number.isFinite(n)||n<0)||[2,3,4,5,6,7,8,9,10,11,16,17,18,22,23].some(k=>v['b'+k]<=0)||v.density<=0){$('warning').textContent='Enter finite positive dimensions and density; clearances and chamfers may be zero.';['metrics','plan','section'].forEach(k=>$(k).innerHTML='');return;}const b=i=>v['b'+i], depth=b(7)+b(15)+b(17)+b(18), upper=b(4)-b(18),lower=upper-b(17),shoulder=b(4)-depth,spacing=b(2)-2*b(23),edge=b(23)-b(22)/2,bossGap=spacing/2-b(5)/2-b(22)/2,wall=(b(5)-b(6))/2,gw=(b(5)-b(16))/2,bolt=(b(2)-b(10)-b(11))/2,shaft=(b(9)-b(8))/2,boltBoss=b(10)/Math.sqrt(2)-b(5)/2-b(11)/2,dowelBolt=Math.hypot(spacing/2-b(10)/2,b(10)/2)-(b(22)+b(11))/2,vg=Math.PI/4*(b(16)**2-b(6)**2)*b(17),vd=Math.PI/2*b(22)**2*b(3),issues=[];
+if(b(4)<=b(3)||shoulder<=b(3))issues.push('Pocket reaches flange or boss height is invalid');if(wall<=0||gw<=0||b(16)<=b(6)||b(9)>=b(6)||shaft<=0)issues.push('Invalid radial seat/groove/bore geometry');if(spacing<=b(22)||edge<=0||bossGap<=0||bolt<=0||boltBoss<=0||dowelBolt<=0||b(2)<b(5))issues.push('Mounting or locating features overlap nominal boundaries');if(b(12)>b(2)/2||b(13)>=Math.min(wall,b(18))||b(14)>=b(11)/2)issues.push('Radius or chamfer exceeds a nominal geometric allowance');const same=Object.keys(defaults).filter(k=>k!=='density').every(k=>v[k]===defaults[k]);$('warning').className=issues.length?'warn':'ok';$('warning').textContent=issues.length?issues.join('; ')+'. Do not apply to CAD.':'Basic nominal clearance checks passed; strength, corner-edge interactions and tolerances are not verified.';const items=[['B19 Pocket depth',f(depth)+' mm'],['B20 Groove upper Z',f(upper)+' mm'],['B21 Groove lower Z',f(lower)+' mm'],['Bearing shoulder Z',f(shoulder)+' mm'],['B24 Dowel spacing',f(spacing)+' mm'],['B25 Dowel depth',f(b(3))+' mm'],['B26 Dowel ligament',f(edge)+' mm'],['B27 Boss clearance',f(bossGap)+' mm'],['Seat wall',f(wall)+' mm'],['Groove wall',f(gw)+' mm'],['Bolt side ligament',f(bolt)+' mm'],['Shaft radial clearance',f(shaft)+' mm'],['Bolt-to-boss clearance',f(boltBoss)+' mm'],['Dowel-to-bolt clearance',f(dowelBolt)+' mm'],['Theoretical groove cut',f(vg,3)+' mm³'],['Theoretical dowel cut',f(vd,3)+' mm³'],['Mass at recorded CAD volume',f(483604.2515956921*v.density*1e-9,3)+' kg']];if(!same)items.push(['Changed CAD volume','Requires recompute']);$('metrics').innerHTML=items.map(([k,val])=>'<div class="metric">'+k+'<strong>'+val+'</strong></div>').join('');if(issues.length){$('plan').innerHTML='';$('section').innerHTML='';return;}
+const sc=350/b(2),cx=310,cy=224,rr=(d)=>d*sc/2,rect='<rect x="'+(cx-175)+'" y="'+(cy-175)+'" width="350" height="350" rx="'+b(12)*sc+'" fill="#dfe8ee" stroke="#536477"/>',circle=(x,y,r,c,fill='none',dash='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+c+'" fill="'+fill+'" stroke-dasharray="'+dash+'"/>';let p=rect+circle(cx,cy,rr(b(5)),'#6488bc','#c7d8e6')+circle(cx,cy,rr(b(16)),'#b96c16','none','5 4')+circle(cx,cy,rr(b(6)),'#172b40','#edf2f5')+circle(cx,cy,rr(b(9)),'#536477','white');for(const i of [-1,1]){for(const j of [-1,1])p+=circle(cx+i*rr(b(10)),cy+j*rr(b(10)),rr(b(11)),'#536477','white');p+=circle(cx+i*rr(spacing),cy,rr(b(22)),'#116b68','#a6d6cf');}p+=line(110,cy,510,cy,'#536477','7 4')+line(cx,25,cx,422,'#536477','7 4')+text(310,25,'Plan — '+f(b(2),0)+' × '+f(b(2),0)+' mm')+text(310,451,'Dowel spacing '+f(spacing)+' mm');$('plan').innerHTML=p;
+const ss=Math.min(360/b(2),220/b(4)),z=q=>266-q*ss,rad=q=>q*ss/2,axis=310;let h='';for(const sign of [-1,1]){const xx=d=>axis+sign*rad(d);const pts=[[b(9),0],[b(2),0],[b(2),b(3)],[b(5),b(3)],[b(5),b(4)],[b(6),b(4)],[b(6),upper],[b(16),upper],[b(16),lower],[b(6),lower],[b(6),shoulder],[b(9),shoulder]].map(([d,q])=>xx(d)+','+z(q)).join(' ');h+='<polygon points="'+pts+'" fill="#c7d8e6" stroke="#536477"/>';const x0=Math.min(xx(b(8)),xx(b(6)));h+='<rect x="'+x0+'" y="'+z(shoulder+b(7))+'" width="'+rad(b(6)-b(8))+'" height="'+b(7)*ss+'" fill="#94a3b8" fill-opacity=".5" stroke="#536477"/>';h+=line(xx(b(6)),z(upper),xx(b(16)),z(upper),'#b96c16')+line(xx(b(6)),z(lower),xx(b(16)),z(lower),'#b96c16');}h+=line(axis,25,axis,290,'#536477','7 4')+text(310,20,'Axial section — bearing envelope shaded')+text(310,305,'Shoulder Z '+f(shoulder)+' mm · Groove '+f(lower)+' to '+f(upper)+' mm');$('section').innerHTML=h;}
+Object.keys(defaults).forEach(k=>$(k).addEventListener('input',run));$('reset').addEventListener('click',()=>{Object.keys(defaults).forEach(k=>$(k).value=defaults[k]);run()});run();
+</script><script>
+(()=>{const f=(n,d=3)=>Number(n).toFixed(d),mm=n=>f(n)+' mm',um=n=>f(n,2)+' µm',kn=n=>f(n/1000,3)+' kN';
+const models={
+aacshoulder:v=>{const cut=Math.PI/4*(v.d*v.d-1600)*25.15,vol=483604.251596-cut;return {w:mm((80-v.d)/2),wmin:mm((80-v.d-v.tol)/2),ecc:mm((80-v.d-v.tol-v.pos)/2),margin:mm(72-v.d-v.tol),cut:f(cut)+' mm³',vol:f(vol)+' mm³',mass:f(vol*v.rho*1e-9)+' kg',saving:f(100*cut/483604.251596,2)+'%'}},
+fit:v=>({c:um(v.h-v.b),r:um((v.h-v.b)/2)}),
+thermal:v=>{const t=.92*(v.h-20)-(v.b-20);return {c:um(v.hd-v.bd+t),lo:um(t),hi:um(43+t),critical:f(20+v.hd-v.bd+.92*(v.h-20),2)+' °C'}},
+angle:v=>{const a=Math.atan(v.t/1000/v.l);return {a:f(a*180/Math.PI,4)+'°',arc:f(a*10800/Math.PI,2)+' arcmin',off:mm(Math.tan(a)*v.span)}},
+ring:v=>({depth:mm((v.d-80)/2),wall:mm((v.boss-v.d)/2),vol:f(Math.PI/4*(v.d*v.d-6400)*v.w)+' mm³',margin:mm(v.n-5.3),force:kn(v.load*v.factor),ratio:f(74600/(v.load*v.factor),2)}),
+pin:v=>({c:um(v.h-v.p),r:um((v.h-v.p)/2)}),
+bolt:v=>{const fi=58*580*v.pre,clamp=fi*v.n;return {fi:kn(fi),clamp:kn(clamp),slip:kn(clamp*v.mu),ratio:f(clamp*v.mu/(v.f*v.lf),2),torque:f(v.k*fi*.01,1)+' Nm',moment:f(v.f*.03565,1)+' Nm'}},
+stack:v=>({inner:mm(v.p-v.pt-v.n-v.nt-v.m-v.mt-21),outer:mm(v.p-v.pt-v.n-v.nt-2.5-21),max:mm(v.p+v.pt-v.n+v.nt-2.5+v.st-21+v.bt)}),
+floating:v=>{const t=.92*(v.h-20)-(v.b-20);return {lo:um(v.fit+t),hi:um(v.fit+t+43)}},
+travel:v=>{const d=v.l*11.5e-6*(v.s-v.f),req=Math.abs(d)+v.a+v.m+v.r,rounded=Math.ceil((req-1e-12)*10)/10;return {d:f(d,4)+' mm',req:f(req,4)+' mm',round:mm(rounded),total:mm(2*rounded)}},
+pattern:v=>({r:mm((v.h-v.b)/2),e:mm((v.ph+v.pf)/2),c:mm((v.h-v.b-v.ph-v.pf)/2)}),
+inspect:v=>({u:um(v.t/v.r),p:f(100/v.r,1)+'%'})};
+document.querySelectorAll('[data-calc]').forEach(box=>{const inputs=[...box.querySelectorAll('input')],outs=[...box.querySelectorAll('[data-out]')],error=box.querySelector('[data-error]');function update(){if(inputs.some(i=>!i.value||!Number.isFinite(Number(i.value))||Number(i.value)<Number(i.min)||Number(i.value)>Number(i.max))){error.textContent='Enter values within displayed input limits.';outs.forEach(o=>o.textContent='—');return;}error.textContent='';const v=Object.fromEntries(inputs.map(i=>[i.dataset.key,Number(i.value)]));const result=models[box.dataset.calc](v);outs.forEach(o=>o.textContent=result[o.dataset.out]);}inputs.forEach(i=>i.addEventListener('input',update));box.querySelector('[data-reset]').addEventListener('click',()=>{inputs.forEach(i=>i.value=i.defaultValue);update()});update()});
+})();</script></body></html>

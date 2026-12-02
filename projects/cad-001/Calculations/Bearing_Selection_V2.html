@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CAD-001 | Bearing selection</title><style>
+:root{color-scheme:light;--ink:#172b40;--muted:#536477;--line:#d8e1e8;--accent:#116b68}*{box-sizing:border-box}body{margin:0;background:#edf2f5;color:var(--ink);font:16px/1.6 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:32px 22px 60px}header,section{background:white;border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:18px}h1,h2,h3{line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem}small,.muted{color:var(--muted)}.tag{font-weight:700;color:var(--accent);letter-spacing:.08em;font-size:.8rem}table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{padding:10px;text-align:left;border-bottom:1px solid var(--line)}th{background:#edf4f5}.scroll{overflow:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px}label{display:block;font-size:.9rem;font-weight:600}input,select,button{width:100%;font:inherit;padding:8px;border:1px solid #a7b7c6;border-radius:6px}button{background:#116b68;color:white;cursor:pointer;margin-top:14px}.metric{background:#f0f5f6;padding:14px;border-radius:8px}.metric strong{display:block;font-size:1.45rem}.pass{color:#116b68}.fail{color:#a52c25}.bar{background:#e5edf0;height:12px;border-radius:6px;overflow:hidden}.bar span{display:block;height:100%;background:#116b68}.formula{background:#f0f5f6;padding:12px;font-family:monospace;overflow:auto}a{color:#116b68}svg{max-width:100%;height:auto} @media print{body{background:white}main{padding:0}section,header{break-inside:avoid}button{display:none}}
+</style></head><body><aside style="padding:16px;margin:20px auto;border:1px solid #ccdce2;border-radius:8px;background:#f4f8fa;color:#142c3c;max-width:1100px"><strong>Portfolio edition — preliminary design.</strong> Engineering calculations and results are retained. Internal repository and historical evidence links are disabled in this public-facing copy. Not approved for manufacture. <a href="../index.html">Return to CAD-001 case study</a>.</aside><main>
+<header><div class="tag">CAD-001 · V2.0 · PHASE 03 · 27 NOV 2026</div><h1>Bearing selection &amp; load verification</h1><p>Industrial flanged bearing and shaft support assembly — conveyor drive shaft. Engineering record for steps V2.09 and V2.10. <strong>Preliminary design, not manufacturing release.</strong></p><p>Approved design brief: 25 mm shaft seat, 1,500 rpm, radial bearing reaction 2,000 N, locating-bearing axial load 300 N, 20,000 h basic L10 life at 90% reliability, 10–60°C, indoor moderate dust, C45 housing and shaft, CNC manufacture. These are assumed design requirements, not measured loads.</p></header>
+<section><h2>01 / Parameter rationale</h2><div class="scroll"><table><thead><tr><th>Parameter</th><th>Reason and limitation</th></tr></thead><tbody><tr><td>25 mm shaft seat</td><td>Preserve baseline interface; shaft fatigue, deflection, torque and shoulders still require calculation.</td></tr><tr><td>2 kN radial / 0.3 kN axial</td><td>Representative bearing reactions for design exercise; not total roller force. Confirm from free-body diagram, belt tension, span and drive forces.</td></tr><tr><td>1,500 rpm</td><td>Approved operating point; actual conveyor speed requires roller diameter and transmission ratio.</td></tr><tr><td>20,000 h / 90%</td><td>Basic fatigue-life target; not warranty or grease/seal life.</td></tr><tr><td>C45 steel</td><td>Candidate machinable shaft/housing material; delivery condition, strength and surface protection TBD.</td></tr><tr><td>Locating / non-locating supports</td><td>Locating bearing controls axial position; opposite support must accommodate thermal expansion. Do not axially trap both.</td></tr><tr><td>Retention, dowels, seals</td><td>Positive axial retention, repeatable flange location, dust exclusion. Groove dimensions and allowable loads require chosen ring catalogue; dowel size requires actual load path.</td></tr></tbody></table></div></section>
+<section><h2>02 / V2.09 — Basic rating life</h2><p>ISO 281 method for ball bearings, p = 3. Use kN consistently for P and C.</p><div class="formula">L10h = 10^6 / (60 n) × (C/P)^3<br>Cmin = P × (60 n L10h / 10^6)^(1/3)</div><p>At P = 2 kN, n = 1,500 rpm, target = 20,000 h: 1,800 million revolutions; Cmin = 24.329 kN. The following values are recalculated from catalogue ratings rather than earlier rounded chart values.</p>
+<div class="scroll"><table><thead><tr><th>Bearing</th><th>d × D × B (mm)</th><th>C (kN)</th><th>C0 (kN)</th><th>L10h at 2 kN</th><th>Decision</th></tr></thead><tbody id="baseline"><tr><td>6205</td><td>25 × 52 × 15</td><td>14.8</td><td>7.8</td><td>4,502 h</td><td>Fail</td></tr><tr><td>6305</td><td>25 × 62 × 17</td><td>23.4</td><td>11.6</td><td>17,796 h</td><td>Fail</td></tr><tr><td>6405</td><td>25 × 80 × 21</td><td>35.8</td><td>19.3</td><td>63,726 h</td><td>Pass</td></tr></tbody></table></div><p>6405 is the selected preliminary candidate among these three, not necessarily the optimal bearing across all series. 80 mm OD and 21 mm width supersede the existing 52 mm and 15 mm; 72 mm boss and 100 mm flange must be reconsidered. Keep V1.0 and V2 baseline intact.</p></section>
+<section><h2>03 / V2.10 — Combined load and static safety</h2><p>For a standard single-row deep-groove bearing without filling slots: P = Fr when Fa/Fr ≤ e; otherwise P = X Fr + Y Fa. For normal operating clearance X = 0.56 in the combined-load branch. SKF catalogue factors depend on operating clearance and f0 Fa/C0. The 6405 distributor lists f0 = 12.1; verify exact purchased variant. At approved loads f0 Fa/C0 = 0.18808, interpolating between 0.172 and 0.345 gives e ≈ 0.193 and Y ≈ 2.271. Thus 0.15 &lt; e and P = 2 kN. Even using a conservative low-end e of 0.19 leads to the same branch.</p><div class="formula">P0 = max(Fr, 0.6 Fr + 0.5 Fa) = max(2, 1.35) = 2 kN<br>s0 = C0/P0 = 19.3/2 = 9.65<br>L10h = 10^6/(60 × 1500) × (35.8/2)^3 ≈ 63,726 h</div><p>Preliminary static criterion s0 ≥ 1.5 is an analyst-selected screening target, not a universal ISO requirement. Use maximum credible static/peak loads for final verification; service loads alone cannot certify shock safety. Basic life excludes contamination, lubrication, mounting and actual operating clearance. Open bearing requires a lubrication and seal strategy. Distributor lists limiting speed 13,000 rpm for standard 6405; confirm variant and thermal limits before release.</p></section>
+<section><h2>04 / Interactive calculation</h2><p class="muted">Change inputs to explore sensitivity. Factors e, X and Y are editable engineering inputs, not automatically selected catalogue values. Defaults are for the 6405 at approved loads; re-evaluate factors if loads, bearing or clearance change. All calculated results are screening only.</p>
+<div class="grid"><label>Bearing<select id="b"><option value="0">6205</option><option value="1">6305</option><option value="2" selected>6405</option></select></label><label>Radial load (N)<input id="fr" type="number" min="1" value="2000"></label><label>Axial load magnitude (N)<input id="fa" type="number" min="0" value="300"></label><label>Speed (rpm)<input id="n" type="number" min="1" value="1500"></label><label>Target L10h (h)<input id="life" type="number" min="1" value="20000"></label><label>Threshold e<input id="e" type="number" min="0" step="0.001" value="0.193"></label><label>Factor X<input id="x" type="number" min="0" step="0.01" value="0.56"></label><label>Factor Y<input id="y" type="number" min="0" step="0.001" value="2.271"></label><label>Peak radial load (N)<input id="pr" type="number" min="0" value="2000"></label><label>Peak axial load (N)<input id="pa" type="number" min="0" value="300"></label><label>Static screening target<input id="s" type="number" min="0.01" step="0.1" value="1.5"></label></div>
+<button id="reset">Reset approved design inputs</button><p id="warning" role="status"></p><div class="grid" id="metrics" aria-live="polite"></div><h3>Radial-only comparison at current speed and radial load</h3><div id="bars"></div><noscript>Enable JavaScript to use calculator; the approved baseline calculations above remain readable.</noscript></section>
+<section><h2>05 / Next design gate</h2><p>Preliminary 6405 selection passes nominal fatigue and static screening. Before sizing the boss, groove or flange, confirm shaft span, roller diameter, torque, belt forces, peak loads, bearing abutment dimensions, actual operating clearance and lubrication/sealing. Next: shaft free-body diagram and fatigue/deflection design. No CAD geometry is released by this record.</p></section>
+<section><h2>06 / References and traceability</h2><p>Accessed 27 November 2026. Primary sources where available; the 6405 product values are distributor data pending direct SKF confirmation.</p><ol><li><a href="https://www.skf.com/dk/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6205">SKF 6205 product data</a>.</li><li><a href="https://www.skf.com/group/productinfo/productid-6305%2FC3">SKF 6305/C3 product data (rating comparison only)</a>; <a href="https://www.skf.com/tr/productinfo/productid-6305?failover=true">SKF 6305</a>.</li><li><a href="https://www.acorn-ind.co.uk/p/skf/single-row-deep-groove-ball-bearings/6405-skf/">ACORN SKF 6405 ratings</a>; <a href="https://www.nodeshk.com/skf/ball-bearings/6405.html">Nodes SKF 6405 calculation data</a>.</li><li><a href="https://www.skf.com/hr/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/loads">SKF deep-groove bearing load equations</a>.</li><li><a href="https://www.bearing-centre.com/article/s256/calculation-factors-for-deep-groove-ball-bearings.html">SKF calculation factor table reproduced by Loyal Bearings</a>.</li><li><a href="https://www.skf.com/binaries/pub12/Images/0901d196802809de-Rolling-bearings---17000_1-EN_tcm_12-121486.pdf">SKF Rolling bearings catalogue, 17000/1 EN — rating life and static safety (ISO 281 / ISO 76 methods)</a>.</li></ol></section>
+
+
+<style id="cad-fem-visual-style">
+.cad-fem-section {
+    margin:42px 0;
+    padding-top:16px;
+    border-top:2px solid #d5dee7;
+}
+.cad-fem-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px;
+    margin:24px 0;
+}
+.cad-fem-figure {
+    margin:0;
+    padding:12px;
+    border:1px solid #d5dee7;
+    background:#fff;
+    break-inside:avoid;
+}
+.cad-fem-figure img {
+    display:block;
+    width:100%;
+    height:auto;
+}
+.cad-fem-figure figcaption {
+    padding:12px 4px 4px;
+    font-size:13px;
+    line-height:1.55;
+    color:#526579;
+}
+.cad-fem-figure figcaption strong {
+    display:block;
+    color:#17324d;
+    margin-bottom:5px;
+}
+.cad-fem-note {
+    background:#f3f6f9;
+    border-left:3px solid #8295a8;
+    padding:15px 20px;
+    margin:18px 0;
+}
+@media(max-width:850px) {
+    .cad-fem-grid {
+        grid-template-columns:1fr;
+    }
+}
+@media print {
+    .cad-fem-grid {
+        grid-template-columns:1fr;
+    }
+}
+</style>
+
+<section id="fem-visual-evidence-79g05"
+         class="cad-fem-section">
+
+<h2>Bearing Support Idealization and Sensitivity</h2>
+
+<p>
+The following shaft-analysis illustrations document
+the idealized bearing support regions and the
+sensitivity of the shaft response to assumed
+bearing restraint width.
+</p>
+
+<div class="cad-fem-grid">
+<figure class="cad-fem-figure">
+  <a href="../Images/FEM/LC01_Independent/LC01_Boundary_Conditions.png" target="_blank" rel="noopener">
+    <img src="../Images/FEM/LC01_Independent/LC01_Boundary_Conditions.png"
+         alt="Shaft bearing-support idealization"
+         loading="lazy">
+  </a>
+  <figcaption>
+    <strong>Shaft bearing-support idealization</strong>
+    <span>Earlier LC01 independent shaft FEM visualization. See the original image legend and annotations for the displayed quantity and scale.</span>
+  </figcaption>
+</figure><figure class="cad-fem-figure">
+  <a href="../Images/FEM/LC01_Sensitivity/LC01_Support_Sensitivity.png" target="_blank" rel="noopener">
+    <img src="../Images/FEM/LC01_Sensitivity/LC01_Support_Sensitivity.png"
+         alt="Sensitivity to shaft support assumptions"
+         loading="lazy">
+  </a>
+  <figcaption>
+    <strong>Sensitivity to shaft support assumptions</strong>
+    <span>Existing LC01 support sensitivity comparison.</span>
+  </figcaption>
+</figure>
+</div>
+
+<div class="cad-fem-note">
+
+<strong>Scope and limitations</strong>
+
+<p>
+These illustrations describe the shaft support
+model, not internal rolling-element contact.
+They do not establish bearing fatigue life,
+internal clearance or permissible misalignment.
+</p>
+
+<p>
+The nominal bearing CAD envelope, locating and floating
+arrangements and axial retention are documented in the
+Bearing Installation and Axial Retention section below.
+</p>
+
+</div>
+</section>
+
+
+<section id="bearing-cad-installation-80"
+         class="cad-fem-section">
+
+<h2>Bearing Installation and Axial Retention</h2>
+
+<p>
+The following illustrations are derived directly from
+the validated CAD-001 Assembly V3 geometry. They supplement
+the bearing rating-life calculation and shaft-support
+sensitivity assessment without introducing a separate
+bearing-contact finite element model.
+</p>
+
+<h3>Functional arrangement</h3>
+
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Locating side A</th>
+<th>Floating side B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Selected bearing candidate</td>
+<td>6405</td>
+<td>6405</td>
+</tr>
+<tr>
+<td>Nominal bearing dimensions</td>
+<td>25 × 80 × 21 mm</td>
+<td>25 × 80 × 21 mm</td>
+</tr>
+<tr>
+<td>Bearing centre, global X</td>
+<td>−150 mm</td>
+<td>+150 mm</td>
+</tr>
+<tr>
+<td>Nominal bearing axial envelope</td>
+<td>−160.5 to −139.5 mm</td>
+<td>+139.5 to +160.5 mm</td>
+</tr>
+<tr>
+<td>Intended bearing function</td>
+<td>Radial and axial location</td>
+<td>Radial support and axial accommodation</td>
+</tr>
+<tr>
+<td>Shaft-side retention</td>
+<td>Shoulder, spacer and external ring</td>
+<td>Shoulder, spacer and external ring</td>
+</tr>
+<tr>
+<td>Housing-side interface</td>
+<td>Locating seat, shoulder and internal ring</td>
+<td>Extended seat and retention arrangement</td>
+</tr>
+<tr>
+<td>Nominal floating travel</td>
+<td>Not applicable</td>
+<td>1 mm inward / 1 mm outward</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>
+The nominal floating travel describes the previously
+validated geometric accommodation, not guaranteed operating
+clearance. Actual usable travel depends on manufacturing
+tolerances, locating-side movement, thermal conditions,
+bearing fit and supplier conformity.
+</p>
+
+<h3>Component identification</h3>
+
+<div style="margin:15px 0;font-size:13px;">
+
+    <span style="display:inline-flex;
+                 align-items:center;
+                 gap:7px;
+                 margin:5px 14px 5px 0;">
+      <span style="display:inline-block;
+                   width:16px;
+                   height:16px;
+                   background:#64748b;
+                   border:1px solid #536478;"></span>
+      Drive shaft
+    </span>
+    
+    <span style="display:inline-flex;
+                 align-items:center;
+                 gap:7px;
+                 margin:5px 14px 5px 0;">
+      <span style="display:inline-block;
+                   width:16px;
+                   height:16px;
+                   background:#97b6d2;
+                   border:1px solid #536478;"></span>
+      Housing
+    </span>
+    
+    <span style="display:inline-flex;
+                 align-items:center;
+                 gap:7px;
+                 margin:5px 14px 5px 0;">
+      <span style="display:inline-block;
+                   width:16px;
+                   height:16px;
+                   background:#d6aa42;
+                   border:1px solid #536478;"></span>
+      Bearing envelope
+    </span>
+    
+    <span style="display:inline-flex;
+                 align-items:center;
+                 gap:7px;
+                 margin:5px 14px 5px 0;">
+      <span style="display:inline-block;
+                   width:16px;
+                   height:16px;
+                   background:#b87333;
+                   border:1px solid #536478;"></span>
+      Spacer
+    </span>
+    
+    <span style="display:inline-flex;
+                 align-items:center;
+                 gap:7px;
+                 margin:5px 14px 5px 0;">
+      <span style="display:inline-block;
+                   width:16px;
+                   height:16px;
+                   background:#b44444;
+                   border:1px solid #536478;"></span>
+      External retaining ring
+    </span>
+    
+    <span style="display:inline-flex;
+                 align-items:center;
+                 gap:7px;
+                 margin:5px 14px 5px 0;">
+      <span style="display:inline-block;
+                   width:16px;
+                   height:16px;
+                   background:#478b62;
+                   border:1px solid #536478;"></span>
+      Internal retaining ring
+    </span>
+    
+    <span style="display:inline-flex;
+                 align-items:center;
+                 gap:7px;
+                 margin:5px 14px 5px 0;">
+      <span style="display:inline-block;
+                   width:16px;
+                   height:16px;
+                   background:#bac0c7;
+                   border:1px solid #536478;"></span>
+      Support structure
+    </span>
+    
+</div>
+
+<div class="cad-fem-grid">
+
+    <figure class="cad-fem-figure">
+      <a href="../Images/CAD/Bearing_Installation_20261201_221643_505009/01_Bearing_Arrangement.png" target="_blank" rel="noopener">
+        <img src="../Images/CAD/Bearing_Installation_20261201_221643_505009/01_Bearing_Arrangement.png"
+             alt="Locating and floating bearing arrangement"
+             loading="lazy"
+             width="1800"
+             height="1200">
+      </a>
+      <figcaption>
+        <strong>Locating and floating bearing arrangement</strong>
+        <span>Actual shaft and bearing-envelope positions from Assembly V3. Housing geometry is omitted in this view to expose the bearing and retention arrangement. Nominal bearing centre spacing: 300 mm.</span>
+      </figcaption>
+    </figure>
+    
+
+    <figure class="cad-fem-figure">
+      <a href="../Images/CAD/Bearing_Installation_20261201_221643_505009/02_6405_Bearing_Envelope.png" target="_blank" rel="noopener">
+        <img src="../Images/CAD/Bearing_Installation_20261201_221643_505009/02_6405_Bearing_Envelope.png"
+             alt="Nominal 6405 bearing envelope"
+             loading="lazy"
+             width="1800"
+             height="1200">
+      </a>
+      <figcaption>
+        <strong>Nominal 6405 bearing envelope</strong>
+        <span>Simplified annular CAD representation of the selected 6405 bearing: 25 mm bore, 80 mm outside diameter and 21 mm nominal width. Separate races, rolling elements and cage geometry are not represented.</span>
+      </figcaption>
+    </figure>
+    
+
+    <figure class="cad-fem-figure">
+      <a href="../Images/CAD/Bearing_Installation_20261201_221643_505009/03_Locating_Side_Cutaway.png" target="_blank" rel="noopener">
+        <img src="../Images/CAD/Bearing_Installation_20261201_221643_505009/03_Locating_Side_Cutaway.png"
+             alt="Locating-side installation"
+             loading="lazy"
+             width="1800"
+             height="1200">
+      </a>
+      <figcaption>
+        <strong>Locating-side installation</strong>
+        <span>Temporary longitudinal half-cutaway of the locating installation. The shaft shoulder, bearing envelope, spacer, external retaining ring, internal retaining ring and housing establish the nominal retention stack. The final fit and endplay remain subject to verification.</span>
+      </figcaption>
+    </figure>
+    
+
+    <figure class="cad-fem-figure">
+      <a href="../Images/CAD/Bearing_Installation_20261201_221643_505009/04_Floating_Side_Cutaway.png" target="_blank" rel="noopener">
+        <img src="../Images/CAD/Bearing_Installation_20261201_221643_505009/04_Floating_Side_Cutaway.png"
+             alt="Floating-side installation"
+             loading="lazy"
+             width="1800"
+             height="1200">
+      </a>
+      <figcaption>
+        <strong>Floating-side installation</strong>
+        <span>Temporary longitudinal half-cutaway of the floating installation. The housing-side geometry provides nominal axial accommodation. Actual sliding behaviour, operating clearance and tolerance reserves remain subject to the established engineering holds.</span>
+      </figcaption>
+    </figure>
+    
+</div>
+
+<h3>Preliminary housing FEM relationship</h3>
+
+<p>
+The separate housing structural assessments use the LC03
+loads transferred from the shaft support model. The resulting
+housing deformation fields are relevant to the installed
+bearing environment, but they do not represent internal
+bearing stress or rolling-element contact.
+</p>
+
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>Housing response</th>
+<th>Locating A</th>
+<th>Floating B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maximum nodal von Mises stress</td>
+<td>7.547 MPa</td>
+<td>9.977 MPa</td>
+</tr>
+<tr>
+<td>Maximum total displacement</td>
+<td>1.006 µm</td>
+<td>1.064 µm</td>
+</tr>
+<tr>
+<td>Bearing-seat nonrigid RMS displacement</td>
+<td>0.320 µm</td>
+<td>0.336 µm</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>
+See the
+<a href="Housing_Design_V2.html">
+validated housing structural assessment
+</a>
+for the corrected numerical results, mesh and boundary
+conditions, contour images and engineering limitations.
+</p>
+
+<div class="cad-fem-note">
+
+<strong>Representation and engineering limitations</strong>
+
+<ul>
+<li>The assembly contains 56 positioned component instances
+and 58 solids, including the three-solid coupling envelope.</li>
+
+<li>The current assembly does not contain native solved
+assembly joints or live component links.</li>
+
+<li>The bearing geometry is a simplified nominal annular
+envelope, not a detailed supplier bearing model.</li>
+
+<li>The cutaway illustrations are presentation geometry,
+not released technical sectional drawings.</li>
+
+<li>Actual shaft rotation and bearing axial accommodation
+have not been demonstrated by a native assembly motion solver.</li>
+
+<li>Separate internal bearing-contact analysis has not
+been performed.</li>
+
+<li>Supplier conformity, fit, operating clearance, lubrication,
+retention capacity and tolerance verification remain
+engineering release requirements.</li>
+</ul>
+
+<p><strong>Manufacturing release: NOT APPROVED.</strong></p>
+
+</div>
+
+<h3>CAD traceability</h3>
+
+<p>
+<a aria-disabled="true" title="Internal engineering evidence — not included in portfolio edition">
+Assembly structure assessment
+</a>
+|
+<a aria-disabled="true" title="Internal engineering evidence — not included in portfolio edition">
+Bearing CAD visual evidence register
+</a>
+</p>
+
+</section>
+
+</main><script>
+const B=[['6205',14.8,7.8],['6305',23.4,11.6],['6405',35.8,19.3]], defaults={b:2,fr:2000,fa:300,n:1500,life:20000,e:.193,x:.56,y:2.271,pr:2000,pa:300,s:1.5};const $=id=>document.getElementById(id), f=(v,d=2)=>v.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d}), L=(C,P,n)=>1e6/(60*n)*(C/P)**3;
+function run(){const v=Object.fromEntries(Object.keys(defaults).map(k=>[k,$(k).value===''?NaN:Number($(k).value)]));if(Object.values(v).some(x=>!Number.isFinite(x))||v.fr<=0||v.n<=0||v.life<=0||v.s<=0||[v.fa,v.e,v.x,v.y,v.pr,v.pa].some(x=>x<0)){ $('warning').textContent='Enter valid positive operating values and non-negative loads/factors.';$('metrics').innerHTML='';$('bars').innerHTML='';return;}const [name,C,C0]=B[v.b],r=v.fa/v.fr,P=(r<=v.e?v.fr:v.x*v.fr+v.y*v.fa)/1000,P0=Math.max(v.pr,.6*v.pr+.5*v.pa)/1000;if(P<=0||P0<=0){$('warning').textContent='Equivalent loads must be positive.';$('metrics').innerHTML='';$('bars').innerHTML='';return;}const h=L(C,P,v.n),s0=C0/P0,cmin=P*Math.cbrt(60*v.n*v.life/1e6);const changed=['b','fr','fa','e','x','y'].some(k=>v[k]!==defaults[k]);$('warning').textContent=(changed?'Recheck catalogue factors for current bearing/load/clearance. ':'')+((v.pr<v.fr||v.pa<v.fa)?'Peak loads are below operating loads; revise. ':'')+'Peak loads must represent maximum credible loading.';const items=[['Fa / Fr',f(r,3)],['Equivalent P',f(P,3)+' kN'],['Required C',f(cmin)+' kN'],['Basic L10h',f(h,0)+' h'],['Life / target',f(h/v.life)+'×'],['Peak P0',f(P0,3)+' kN'],['Static safety s0',f(s0)],['Life screening',h>=v.life?'PASS':'FAIL'],['Static screening',s0>=v.s?'PASS':'FAIL']];$('metrics').innerHTML=items.map(([k,val])=>'<div class="metric">'+k+'<strong class="'+(val==='PASS'?'pass':val==='FAIL'?'fail':'')+'">'+val+'</strong></div>').join('');let vals=B.map(b=>L(b[1],v.fr/1000,v.n)),max=Math.max(...vals,v.life);$('bars').innerHTML=B.map((b,i)=>'<p>'+b[0]+' — '+f(vals[i],0)+' h <b class="'+(vals[i]>=v.life?'pass':'fail')+'">'+(vals[i]>=v.life?'PASS':'FAIL')+'</b></p><div class="bar"><span style="width:'+100*vals[i]/max+'%"></span></div>').join('')+'<p>Target: '+f(v.life,0)+' h</p>';}
+Object.keys(defaults).forEach(k=>$(k).addEventListener('input',run));$('reset').addEventListener('click',()=>{Object.keys(defaults).forEach(k=>$(k).value=defaults[k]);run()});run();
+document.querySelectorAll('#baseline tr').forEach((tr,i)=>tr.cells[4].textContent=f(L(B[i][1],2,1500),0)+' h');
+</script></body></html>
